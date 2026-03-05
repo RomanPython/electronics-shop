@@ -1,0 +1,190 @@
+@media (max-width: 767px) {
+  .container .row .col-md-7,
+  .container .row .col-lg-6 {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  /* Контейнер карточки */
+  .card {
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+    margin-bottom: 1rem !important;
+    border: 1px solid #e8e8e8 !important;
+  }
+
+  .card-body {
+    padding: 1.5rem 1.25rem !important;
+  }
+
+  /* Заголовок */
+  .card-title,
+  .profile-title {
+    font-size: 1.4rem !important;
+    text-align: center !important;
+    margin-bottom: 1.5rem !important;
+    font-weight: 700 !important;
+    color: #232323 !important;
+  }
+
+  /* Сообщения */
+  .alert {
+    border-radius: 10px !important;
+    padding: 0.75rem 1rem !important;
+    margin-bottom: 1rem !important;
+    font-size: 0.95rem !important;
+  }
+
+  /* Контейнер формы */
+  .profile-form {
+    padding: 0 !important;
+  }
+
+  .form-group,
+  .profile-field {
+    margin-bottom: 1.25rem !important;
+  }
+
+  /* Метки полей */
+  .form-group label,
+  .profile-label {
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.5rem !important;
+    color: #232323 !important;
+    display: block !important;
+    text-align: left !important;
+  }
+
+  /* Поля ввода */
+  .form-group input[type="text"],
+  .form-group input[type="tel"],
+  .form-group input[type="email"],
+  .profile-form input[type="text"],
+  .profile-form input[type="email"],
+  .profile-form input[type="tel"] {
+    font-size: 1rem !important;
+    padding: 0.75rem !important;
+    border: 2px solid #e0e0e0 !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+    background: #fff !important;
+    -webkit-tap-highlight-color: transparent !important;
+    touch-action: manipulation !important;
+  }
+
+  .form-group input:focus,
+  .profile-form input:focus {
+    border-color: #ffc93b !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(255, 201, 59, 0.1) !important;
+  }
+
+  /* Сообщения об ошибках */
+  .text-danger,
+  .form-group .text-danger {
+    font-size: 0.85rem !important;
+    margin-top: 0.35rem !important;
+    display: block !important;
+  }
+
+  /* Кнопка сохранить */
+  .profile-form button[type="submit"],
+  .card-body button[type="submit"],
+  .profile-save-btn {
+    width: 100% !important;
+    padding: 0.85rem !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    border-radius: 12px !important;
+    background: #ffc93b !important;
+    border: none !important;
+    color: #1a1a1a !important;
+    margin-top: 1rem !important;
+    box-shadow: 0 2px 8px rgba(255, 201, 59, 0.3) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    cursor: pointer !important;
+  }
+
+  .profile-form button[type="submit"]:active,
+  .card-body button[type="submit"]:active,
+  .profile-save-btn:active {
+    transform: scale(0.98) !important;
+    box-shadow: 0 1px 4px rgba(255, 201, 59, 0.4) !important;
+  }
+
+  /* Разделитель */
+  hr {
+    margin: 1.5rem 0 !important;
+    border-color: #e0e0e0 !important;
+  }
+
+  /* Кнопки "Мои заказы" и "Корзина" */
+  .card-body a.btn,
+  .profile-btn {
+    width: 100% !important;
+    padding: 0.75rem !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+    margin-bottom: 0.75rem !important;
+    display: block !important;
+    text-align: center !important;
+    border-width: 2px !important;
+  }
+
+  /* Контейнер кнопок внизу */
+  .profile-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0 !important;
+  }
+
+  /* Последняя кнопка без нижнего отступа */
+  .card-body a.btn:last-child,
+  .profile-btn:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  /* Кнопка "Изменить пароль" (если есть) */
+  .card-body .btn-secondary {
+    width: 100% !important;
+    padding: 0.75rem !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+  }
+}
+
+/* Десктоп */
+
+@media (min-width: 768px) {
+  .profile-label,
+  .form-group label {
+    text-align: left !important;
+    display: block;
+  }
+
+  .profile-field,
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .profile-buttons {
+    flex-direction: row !important;
+    gap: 0.75rem !important;
+  }
+
+  .profile-btn,
+  .card-body a.btn {
+    flex: 1;
+    margin-bottom: 0 !important;
+  }
+
+  .profile-save-btn,
+  .card-body button[type="submit"] {
+    width: auto !important;
+    padding: 0.55rem 1.5rem !important;
+  }
+}

@@ -1,0 +1,27 @@
+{% load static %}
+
+<div class="main-section block-panel subscribe-block">
+  <div class="subscribe-content">
+    <div class="subscribe-icon-wrapper">
+      <i class="bi bi-envelope-paper-fill subscribe-icon-main"></i>
+    </div>
+    <div class="subscribe-text">
+      <div class="subscribe-title">Будь в курсе последних предложений</div>
+      <div class="subscribe-subtitle">Подпишись и получай информацию об акциях и скидках</div>
+    </div>
+    <form class="subscribe-form" method="post" action="{% url 'shop:subscribe' %}">
+      {% csrf_token %}
+      <input
+        type="email"
+        name="email"
+        class="subscribe-input"
+        placeholder="Введите ваш email"
+        required
+      >
+      <button class="subscribe-btn" type="submit">
+        <span class="btn-text">Подписаться</span>
+        <span class="btn-icon">→</span>
+      </button>
+    </form>
+  </div>
+</div>

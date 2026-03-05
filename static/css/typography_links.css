@@ -1,0 +1,15 @@
+/* Заголовки*/
+h3, h5 { color: var(--text-dark); }
+
+/* Ссылки  */
+a, a:visited { color: #232323 !important; text-decoration: none !important; }
+a:hover, a:focus { color: #ffc93b !important; text-decoration: none !important; }
+
+button a { color: #232323 !important; text-decoration: none !important; }
+
+/* навбар и футер */
+.navbar a { color: #fff !important; text-decoration: none !important; }
+.navbar a:hover { color: var(--accent) !important; }
+
+footer, .footer, .footer * { color: #fff !important; }
+footer a:hover, footer a:focus { color: var(--accent) !important; }

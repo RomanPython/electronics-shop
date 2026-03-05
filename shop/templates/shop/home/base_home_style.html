@@ -1,0 +1,118 @@
+<style>
+  .home-flex-section {
+    display: flex;
+    align-items: stretch;
+    min-height: 340px;
+    border-radius: 0;
+    overflow: visible;
+    margin-bottom: 28px;
+  }
+  .home-menu-col {
+    background: #fff;
+    min-width: 260px;
+    max-width: 330px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
+  }
+  .home-menu-link {
+    color: #232323 !important;
+    background: #fff !important;
+    font-weight: 600;
+    font-size: 1.17rem;
+    border: none;
+    border-bottom: 1px solid #ededed;
+    transition: background .18s, color .18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    height: 25%;
+    min-height: 85px;
+    text-align: center;
+    text-decoration: none !important;
+    box-sizing: border-box;
+    position: relative;
+  }
+  .home-menu-link:last-child {
+    border-bottom: none;
+  }
+  .home-menu-link:hover, .home-menu-link:focus {
+    color: #ffc93b !important;
+    background: #232323 !important;
+    text-decoration: none!important;
+  }
+  .home-menu-icon {
+    font-size: 1.4rem !important;
+    margin-right: 1rem !important;
+    color: #232323;
+    transition: color .15s;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .home-menu-link:hover .home-menu-icon,
+  .home-menu-link:focus .home-menu-icon {
+    color: #ffc93b !important;
+  }
+  .home-slider-col {
+    flex: 1 1 0%;
+    padding: 0 !important;
+    min-width: 0;
+    position: relative;
+  }
+  .main-home-carousel {
+    width: 100%;
+    height: 340px;
+    min-height: 340px;
+    max-height: 340px;
+    position: relative;
+  }
+  .main-home-carousel .carousel-inner,
+  .main-home-carousel .carousel-item,
+  .main-home-carousel img {
+    width: 100%;
+    height: 340px;
+    min-height: 340px;
+    max-height: 340px;
+    border-radius: 0!important;
+    object-fit: cover;
+    display: block;
+  }
+  @media(max-width:991.9px){
+    .home-flex-section {
+      flex-direction: column;
+      min-height: unset;
+      margin-bottom:20px;
+    }
+    .home-menu-col {
+      min-width: 100%;
+      max-width: unset;
+      flex-direction: row;
+      min-height: unset;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .home-menu-link {
+      flex: 1 1 25%;
+      font-size: 1.03rem;
+      justify-content: center;
+      align-items: center;
+      border-bottom: none;
+      border-right: 1px solid #ededed;
+      height: auto;
+      min-height: 70px;
+      padding: 0 7px;
+    }
+    .home-menu-link:last-child {
+      border-right: none;
+    }
+    .main-home-carousel,
+    .main-home-carousel .carousel-inner,
+    .main-home-carousel .carousel-item,
+    .main-home-carousel img {
+      min-height: 210px;
+      height: 210px;
+      max-height: 210px;
+    }
+  }
+</style>

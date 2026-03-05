@@ -1,0 +1,73 @@
+
+.main-section {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(50, 50, 50, 0.03);
+  margin-bottom: 28px;
+  padding: 0;
+}
+
+.main-section.first-section,
+.home-flex-section,
+.home-menu-col,
+.home-slider-col {
+  height: 303px !important;
+  min-height: 0 !important;
+}
+
+.home-flex-section {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+/* Меню в левой колонке */
+.home-menu-col {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  width: 25%;
+  background: #f9f9f9;
+  border-right: 1px solid #ececec;
+  padding: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+}
+
+.home-menu-link {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start;
+  min-height: unset !important;
+  height: 25% !important;              /* 4 пункта по 25% каждый */
+  font-size: 0.97rem !important;
+  padding: 0 14px !important;
+  line-height: 1.08 !important;
+  text-decoration: none;
+  color: #232323;
+  transition: background 0.2s, color 0.2s;
+  box-sizing: border-box !important;
+}
+
+.home-menu-link:hover {
+  background: #ffc93b;
+  color: #232323;
+}
+
+.home-menu-icon {
+  font-size: 1.18rem !important;
+  color: #555;
+  margin-right: 8px;
+}
+
+.home-slider-col {
+  flex: 1 1 auto;
+  border-radius: 0 12px 12px 0;
+  overflow: hidden;
+  position: relative;
+}
+.section-spacing {
+  margin-bottom: 28px;
+}

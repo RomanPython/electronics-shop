@@ -1,0 +1,130 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/delivery.css' %}">
+
+<div class="delivery-container">
+  <h1 class="delivery-title">Доставка</h1>
+
+  <!-- Способы доставки -->
+  <div class="delivery-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <i class="bi bi-truck"></i>
+      </div>
+      <h3 class="section-title">Способы доставки</h3>
+    </div>
+    <div class="section-content">
+      <p>Мы предлагаем несколько удобных вариантов получения ваших заказов:</p>
+      <ul>
+        <li><strong>Самовывоз из магазина</strong> - бесплатно, в день заказа. Наш адрес: г. Новосибирск, ул. Ленина, д. 1</li>
+        <li><strong>Курьерская доставка по Новосибирску</strong> - 300 ₽, бесплатно при заказе от 10 000 ₽</li>
+        <li><strong>Почта России</strong> - отправляем в любой регион страны</li>
+        <li><strong>Транспортные компании</strong> - СДЭК, Boxberry, DPD для крупногабаритных товаров</li>
+      </ul>
+      <div class="info-note">
+        <i class="bi bi-info-circle"></i> При самовывозе вы можете сразу проверить товар и получить консультацию специалиста.
+      </div>
+    </div>
+  </div>
+
+  <!-- Сроки доставки -->
+  <div class="delivery-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <i class="bi bi-clock"></i>
+      </div>
+      <h3 class="section-title">Сроки доставки</h3>
+    </div>
+    <div class="section-content">
+      <p>Мы стараемся доставить ваш заказ максимально быстро:</p>
+      <ul>
+        <li><strong>Самовывоз:</strong> готовность заказа сообщаем по SMS, обычно в течение 1-2 часов</li>
+        <li><strong>Курьером по Новосибирску:</strong> 1-2 рабочих дня, доставка с 10:00 до 21:00</li>
+        <li><strong>По России (Почта):</strong> 3-14 дней в зависимости от региона</li>
+        <li><strong>ТК СДЭК:</strong> 2-7 дней по России, с возможностью доставки до пункта выдачи</li>
+      </ul>
+      <div class="info-note">
+        <i class="bi bi-clock-history"></i> Точные сроки доставки уточняйте у менеджера при подтверждении заказа.
+      </div>
+    </div>
+  </div>
+
+  <!-- Оплата -->
+  <div class="delivery-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <i class="bi bi-credit-card"></i>
+      </div>
+      <h3 class="section-title">Способы оплаты</h3>
+    </div>
+    <div class="section-content">
+      <p>Вы можете оплатить заказ удобным для вас способом:</p>
+
+      <div class="highlight-box">
+        <h5><i class="bi bi-cash"></i> При получении</h5>
+        <ul>
+          <li>Наличными курьеру или в магазине</li>
+          <li>Банковской картой через переносной терминал</li>
+        </ul>
+      </div>
+
+      <div class="highlight-box">
+        <h5><i class="bi bi-laptop"></i> Онлайн оплата</h5>
+        <ul>
+          <li>Банковской картой (Visa, MasterCard, Мир) на сайте</li>
+          <li>Через СБП (Система быстрых платежей)</li>
+          <li>Электронными кошельками (ЮMoney, QIWI)</li>
+        </ul>
+      </div>
+
+      <div class="highlight-box">
+        <h5><i class="bi bi-building"></i> Для юридических лиц</h5>
+        <ul>
+          <li>Безналичный расчет по счету</li>
+          <li>С НДС или без НДС</li>
+          <li>Все необходимые документы</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Условия доставки -->
+  <div class="delivery-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <i class="bi bi-gear"></i>
+      </div>
+      <h3 class="section-title">Условия доставки</h3>
+    </div>
+    <div class="section-content">
+      <p>Для обеспечения безопасной и своевременной доставки:</p>
+      <ol>
+        <li>Перед отправкой все товары проходят обязательную проверку</li>
+        <li>Курьер предварительно звонит за 30-60 минут до доставки</li>
+        <li>При получении вы можете вскрыть упаковку и проверить товар</li>
+        <li>Для получения заказа необходим паспорт (для товаров дороже 10 000 ₽)</li>
+        <li>Доставка осуществляется только после подтверждения заказа менеджером</li>
+      </ol>
+      <div class="info-note">
+        <i class="bi bi-exclamation-triangle"></i> Если вас нет по указанному адресу, повторная доставка оплачивается отдельно (200 ₽).
+      </div>
+    </div>
+  </div>
+
+  <!-- Контактная информация -->
+  <div class="delivery-contact-footer">
+    <h4>Остались вопросы по доставке?</h4>
+    <p>Наши менеджеры с радостью помогут вам</p>
+    <div>
+      <i class="bi bi-telephone"></i>
+      <a href="tel:+73837772277">+7 (383) 777-22-77</a>
+      <span class="divider">|</span>
+      <i class="bi bi-envelope"></i>
+      <a href="{% url 'shop:contacts' %}">Написать нам</a>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

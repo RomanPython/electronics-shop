@@ -1,0 +1,49 @@
+<footer id="desktop-footer" class="mt-5 pt-5 pb-4 text-light" style="background-color:#232323;">
+  <div class="container">
+    <div class="row gy-4">
+      <!-- Левая колонка -->
+      <div class="col-md-4">
+        <a href="{% url 'shop:home' %}" class="d-flex align-items-center text-decoration-none mb-3">
+          <span class="fw-bold fs-4" style="color:#ffc93b;">SMARTSIB</span>
+        </a>
+        <p class="text-secondary small mb-1">
+          Интернет‑магазин электроники и аксессуаров.
+        </p>
+        <p class="text-secondary small mb-0">
+          © 2025 SMARTSIB. Все права защищены.
+        </p>
+      </div>
+
+      <!-- Колонка Компания -->
+      <div class="col-md-2">
+        <h6 class="fw-bold mb-3" style="color:#ffc93b;">Компания</h6>
+        <ul class="list-unstyled small mb-0">
+          <li class="mb-2"><a href="{% url 'shop:home' %}" class="text-light text-decoration-none">Главная</a></li>
+          <li class="mb-2"><a href="{% url 'blog:post_list' %}" class="text-light text-decoration-none">Блог</a></li>
+          <li class="mb-2"><a href="{% url 'shop:contacts' %}" class="text-light text-decoration-none">Контакты</a></li>
+        </ul>
+      </div>
+
+      <!-- Колонка Покупателям -->
+      <div class="col-md-3">
+        <h6 class="fw-bold mb-3" style="color:#ffc93b;">Покупателям</h6>
+        <ul class="list-unstyled small mb-0">
+          <li class="mb-2"><a href="{% url 'shop:delivery' %}" class="text-light text-decoration-none">Доставка и оплата</a></li>
+          <li class="mb-2"><a href="{% url 'shop:guarantee' %}" class="text-light text-decoration-none">Гарантия и возврат</a></li>
+          <li class="mb-2"><a href="{% url 'shop:reviews' %}" class="text-light text-decoration-none">Отзывы</a></li>
+        </ul>
+      </div>
+
+      <!-- Колонка Контакты -->
+      <div class="col-md-3">
+        <h6 class="fw-bold mb-3" style="color:#ffc93b;">Связаться с нами</h6>
+        <p class="small mb-1">
+          <i class="bi bi-telephone text-warning me-2"></i> <a href="tel:+73837772277" class="text-decoration-none text-light">8 (383) 777‑22‑77</a>
+        </p>
+        <p class="small mb-2">
+          <i class="bi bi-envelope text-warning me-2"></i> <a href="mailto:info@smartsib.ru" class="text-decoration-none text-light">info@smartsib.ru</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

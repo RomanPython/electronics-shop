@@ -1,0 +1,204 @@
+{% extends "slides/base_slide.html" %}
+
+{% block content %}
+<div class="slide-container">
+
+    <h1 class="h1-title">ТЕХНОЛОГИЧЕСКИЙ СТЕК</h1>
+
+    <div style="width: 100%; max-width: 900px; margin: 0 auto;">
+        <h3 class="h3-section" style="margin: 20px 0 15px;">Backend → Python 3.11 + Django 5.2</h3>
+    </div>
+
+    <div class="tech-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 900px; margin: 0 auto 30px;">
+        <div class="tech-card">
+            <span class="tech-icon">🚀</span>
+            <h5>Скорость разработки</h5>
+            <p>Готовая админка, аутентификация, формы — всё из коробки</p>
+        </div>
+        <div class="tech-card">
+            <span class="tech-icon">🛡️</span>
+            <h5>Безопасность</h5>
+            <p>Автоматическая защита от CSRF, XSS, SQL-инъекций</p>
+        </div>
+        <div class="tech-card">
+            <span class="tech-icon">🔌</span>
+            <h5>ORM вместо SQL</h5>
+            <p>Сложные фильтры товаров пишутся на Python</p>
+        </div>
+        <div class="tech-card">
+            <span class="tech-icon">📦</span>
+            <h5>Модульность</h5>
+            <p>shop и blog — независимые приложения</p>
+        </div>
+    </div>
+
+    <div style="width: 100%; max-width: 900px; margin: 20px auto 0;">
+        <h3 class="h3-section" style="margin: 20px 0 15px;">Frontend → Bootstrap 5 + чистый JavaScript</h3>
+    </div>
+
+    <div class="tech-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 900px; margin: 0 auto 30px;">
+        <div class="tech-card">
+            <span class="tech-icon">📱</span>
+            <h5>Адаптивность из коробки</h5>
+            <p>Сетка на flexbox — 4 колонки на десктопе, 1 на мобильных</p>
+        </div>
+        <div class="tech-card">
+            <span class="tech-icon">🧩</span>
+            <h5>Готовые компоненты</h5>
+            <p>Navbar, Cards, Modal, Carousel, Pagination, Badges</p>
+        </div>
+        <div class="tech-card">
+            <span class="tech-icon">⚡</span>
+            <h5>AJAX без перезагрузки</h5>
+            <p>Корзина, лайки, избранное — мгновенное обновление</p>
+        </div>
+        <div class="tech-card">
+            <span class="tech-icon">📦</span>
+            <h5>Минимальный вес</h5>
+            <p>Все скрипты ~27 КБ против 100+ КБ у React</p>
+        </div>
+    </div>
+
+    <div style="width: 100%; max-width: 900px; margin: 20px auto 0;">
+        <h3 class="h3-section" style="margin: 20px 0 15px;">База данных → SQLite3</h3>
+    </div>
+
+    <div class="tech-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 900px; margin: 0 auto 30px;">
+        <div class="tech-card">
+            <span class="tech-icon">🚀</span>
+            <h5>Нулевое развёртывание</h5>
+            <p>Один файл <code>db.sqlite3</code> — не требует сервера БД</p>
+        </div>
+        <div class="tech-card">
+            <span class="tech-icon">⚡</span>
+            <h5>Быстрые миграции</h5>
+            <p>Для 20+ моделей применяются мгновенно</p>
+        </div>
+        <div class="tech-card">
+            <span class="tech-icon">📦</span>
+            <h5>Нет зависимостей</h5>
+            <p>Работает из коробки с Python/Django</p>
+        </div>
+        <div class="tech-card">
+            <span class="tech-icon">🔧</span>
+            <h5>Простой бэкап</h5>
+            <p>Копирование одного файла = резервная копия</p>
+        </div>
+    </div>
+
+    <div style="width: 100%; max-width: 900px; margin: 20px auto 0;">
+        <h3 class="h3-section" style="margin: 20px 0 15px;">Дополнительные модули</h3>
+    </div>
+
+    <div class="tech-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 900px; margin: 0 auto 30px;">
+        <div class="tech-card">
+            <h5>django-import-export</h5>
+            <p>Импорт товаров из Excel</p>
+        </div>
+        <div class="tech-card">
+            <h5>Pillow</h5>
+            <p>Обработка изображений товаров</p>
+        </div>
+        <div class="tech-card">
+            <h5>django-extensions</h5>
+            <p>shell_plus для отладки</p>
+        </div>
+        <div class="tech-card">
+            <h5>python-decouple</h5>
+            <p>Безопасное хранение ключей в .env</p>
+        </div>
+    </div>
+
+    <div class="tech-block" style="max-width: 900px; margin: 20px auto; padding: 30px;">
+        <h3 class="h3-section" style="margin: 0 0 15px;">Архитектурная особенность</h3>
+        <div class="text-lead" style="font-size: 1.2rem; margin-bottom: 0;">
+            context_processors для синхронизации корзины, избранного и просмотренных товаров на всех страницах
+        </div>
+    </div>
+
+</div>
+
+<style>
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.tech-card {
+    background: var(--django-white);
+    border: 1px solid var(--django-border);
+    border-left: 4px solid var(--django-gold);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.tech-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.tech-card h5 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--django-dark);
+    margin: 0 0 8px;
+}
+
+.tech-card p {
+    font-size: 1rem;
+    color: var(--django-text-light);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.tech-card code {
+    background: #f5f5f5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.tech-block {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px;
+    background: var(--django-white);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--django-border);
+    border-left: 4px solid var(--django-gold);
+    color: #000000;
+}
+
+.h3-section {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--django-dark);
+    text-align: left;
+}
+
+@media (max-width: 768px) {
+    .tech-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .h3-section {
+        font-size: 1.3rem;
+    }
+}
+</style>
+
+{% endblock %}

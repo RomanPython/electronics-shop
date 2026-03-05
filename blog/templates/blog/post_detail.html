@@ -1,0 +1,151 @@
+{% extends "blog/base.html" %}
+{% block content %}
+
+<div class="post-detail-container">
+  <!-- Desktop Layout  -->
+  <div class="desktop-layout">
+    <!-- Desktop Sidebar (всегда видим) -->
+    <aside id="sidebar-categories">
+      <div class="sidebar-title">Темы</div>
+      <a href="{% url 'blog:post_list' %}" class="{% if not post.category %}active{% endif %}">
+        Все статьи
+      </a>
+      {% for cat in categories %}
+        <a href="{% url 'blog:post_list_by_category' cat.slug %}"
+           class="{% if post.category and post.category.slug == cat.slug %}active{% endif %}">
+          {{ cat.name }}
+        </a>
+      {% endfor %}
+    </aside>
+
+    <!-- Post Content -->
+    <div class="post-detail-content">
+      <div class="post-card">
+        <div class="post-card-body">
+          <h1 class="post-title">{{ post.title }}</h1>
+
+          {% if post.image %}
+          <div class="post-image-wrapper">
+            <img src="{{ post.image.url }}" alt="{{ post.title }}" class="post-image">
+          </div>
+          {% endif %}
+
+          <div class="post-body">
+            {{ post.body|linebreaks }}
+          </div>
+
+          <div class="card-meta-bottom">
+            <a href="#comments">
+              <i class="bi bi-chat-left"></i> {{ post.cached_comments_count }}
+            </a>
+
+            {% if user.is_authenticated %}
+            <button
+              type="button"
+              class="heart-btn {% if post.user_has_liked %}heart-filled{% endif %}"
+              data-post-id="{{ post.pk }}"
+              data-liked="{{ post.user_has_liked|yesno:'true,false' }}">
+              <i class="bi {% if post.user_has_liked %}bi-heart-fill{% else %}bi-heart{% endif %}"></i>
+              <span class="likes-count">{{ post.cached_likes_count }}</span>
+            </button>
+            {% else %}
+            <span class="text-muted">
+              <i class="bi bi-heart"></i> {{ post.cached_likes_count }}
+            </span>
+            {% endif %}
+
+            <span>
+              <i class="bi bi-eye"></i> {{ post.views }}
+            </span>
+          </div>
+
+          <a href="{% url 'blog:post_list' %}" class="back-btn-desktop">
+            ← Назад в блог
+          </a>
+        </div>
+      </div>
+
+      <div id="comments" class="comments-card">
+        <div class="comments-body">
+          <h4 class="comments-title">Комментарии ({{ post.cached_comments_count }})</h4>
+
+          {% for comment in comments %}
+            <div class="comment-item">
+              <div class="comment-author">{{ comment.author_name }}</div>
+              <div class="comment-date">{{ comment.created|date:"d.m.Y H:i" }}</div>
+              <div class="comment-text">{{ comment.text|linebreaks }}</div>
+            </div>
+          {% empty %}
+            <div class="text-muted">Нет комментариев.</div>
+          {% endfor %}
+
+          {% if user.is_authenticated %}
+          <form method="post" action="{% url 'blog:add_comment' post.pk %}" class="comment-form">
+            {% csrf_token %}
+            <textarea
+              name="text"
+              class="form-control mb-3"
+              placeholder="Ваш комментарий..."
+              rows="4"
+              required></textarea>
+            <button type="submit" class="btn btn-submit">Добавить комментарий</button>
+          </form>
+          {% else %}
+          <div class="alert alert-warning mt-4">
+            <a href="/login/" style="color: #856404; text-decoration: underline;">Войдите</a>, чтобы добавить комментарий.
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  {% if user.is_authenticated %}
+  document.querySelectorAll('.heart-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+
+      const postId = btn.getAttribute('data-post-id');
+      btn.disabled = true;
+
+      fetch('/blog/post/' + postId + '/like-toggle/', {
+        method: 'POST',
+        headers: {
+          'X-CSRFToken': '{{ csrf_token }}',
+          'Accept': 'application/json'
+        },
+        credentials: 'same-origin'
+      })
+      .then(function(response) {
+        if (!response.ok) throw new Error('Network error');
+        return response.json();
+      })
+      .then(function(data) {
+        if (data.liked) {
+          btn.classList.add('heart-filled');
+        } else {
+          btn.classList.remove('heart-filled');
+        }
+
+        const icon = btn.querySelector('i');
+        icon.className = data.liked ? 'bi bi-heart-fill' : 'bi bi-heart';
+
+        btn.querySelector('.likes-count').textContent = data.likes_count;
+        btn.setAttribute('data-liked', data.liked ? 'true' : 'false');
+        btn.disabled = false;
+      })
+      .catch(function(error) {
+        console.error('Error:', error);
+        btn.disabled = false;
+      });
+    });
+  });
+  {% endif %}
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,123 @@
+/* Кнопки и переходы */
+.btn {
+  transition: all 0.25s ease;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Основная кнопка  */
+.btn-warning {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--dark-bg);
+}
+
+.btn-warning:hover,
+.btn-warning:focus {
+  filter: brightness(1.05);
+  background-color: var(--accent);
+  color: var(--dark-bg);
+  border-color: var(--accent);
+}
+
+/* Контурная кнопка  */
+.btn-outline-warning {
+  background-color: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-outline-warning:hover,
+.btn-outline-warning:focus {
+  background-color: var(--accent);
+  color: var(--dark-bg);
+  border-color: var(--accent);
+}
+
+/* Анимация ссылок и навигации */
+a, .nav-link {
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+a:hover, .nav-link:hover {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Пагинация  */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin: 32px 0 12px 0;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pagination .page-item {
+  margin: 0 2px;
+}
+
+.pagination .page-link {
+  min-width: 42px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: transparent;
+  border: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.pagination .page-link:hover,
+.pagination .page-item:not(.active) .page-link:focus {
+  background-color: var(--accent);
+  color: var(--dark-bg);
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--accent);
+  color: var(--dark-bg);
+  box-shadow: 0 1px 7px rgba(0, 0, 0, 0.07);
+}
+
+.pagination .page-item.disabled .page-link {
+  color: #adb5bd;
+  background: #ededed;
+  cursor: not-allowed;
+  border-radius: 7px;
+}
+
+/* Кнопка купить в один клик */
+.btn-one-click {
+  border: 2px solid #ffc107;
+  background-color: #ffffff;
+  color: #000000;
+  padding: 0.55rem 1.5rem;
+  font-size: 0.95rem;
+  width: 200px;
+
+}
+
+.btn-one-click:hover,
+.btn-one-click:focus {
+  background-color: #ffffff;
+  color: #ffc107;
+  border-color: #ffc107;
+}
+/* При наведении на значок корзины в шапке */
+#cart-header {
+  color: #ffffff;
+}
+
+#cart-header:hover,
+#cart-header:focus {
+  color: #000000 !important;
+}

@@ -1,0 +1,97 @@
+{% extends "slides/base_slide.html" %}
+
+{% block content %}
+<div class="slide-container">
+
+    <h1 class="h1-title" style="margin-bottom: 20px;">О ПРОЕКТЕ</h1>
+    <h2 class="h2-subtitle" style="margin-bottom: 25px; max-width: 900px;">
+        Интернет-магазин электроники с блогом о технологиях
+    </h2>
+
+    <div class="tech-block accent" style="margin-bottom: 25px;">
+        <h3 class="h3-section" style="margin-bottom: 15px;">Задача</h3>
+        <div class="text-lead" style="margin-bottom: 0; color: #000000;">
+            Разработать полнофункциональный интернет-магазин с интегрированным блогом, обеспечивающий удобный поиск и фильтрацию товаров по различным параметрам, а также возможность текстового поиска.
+        </div>
+    </div>
+    <div style="max-width: 900px;font-size:30px;">
+        Основные функции интернет-магазина:
+    </div>
+    <div class="content-grid" style="max-width: 900px; margin-bottom: 25px; gap: 20px; padding: 35px;">
+        <div class="grid-card user-card">
+            <h3 class="h3-section" style="color: var(--django-dark); margin-bottom: 15px;">Для пользователей</h3>
+            <div class="features-list">
+                <div class="feature-item">Регистрация, авторизация, редактирование профиля</div>
+                <div class="feature-item">Просмотр каталога товаров и фильтрация по параметрам</div>
+                <div class="feature-item">Формирование корзины и управление ею</div>
+                <div class="feature-item">Добавление товаров в избранное, написание отзывов</div>
+                <div class="feature-item">Подписка на новости</div>
+            </div>
+        </div>
+
+        <div class="grid-card admin-card">
+            <h3 class="h3-section" style="color: var(--django-dark); margin-bottom: 15px;">Для администратора</h3>
+            <div class="features-list">
+                <div class="feature-item">Управление товарами и блогом</div>
+                <div class="feature-item">Обработка и отслеживание заказов</div>
+                <div class="feature-item">Аналитика продаж и активности пользователей</div>
+                <div class="feature-item">Настройка скидок</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tech-block" style="margin-bottom: 25px;">
+        <h3 class="h3-section" style="margin-bottom: 12px;">Целевая аудитория</h3>
+        <div class="text-lead" style="margin-bottom: 0; color: #000000;">
+            Покупатели электроники 18–45 лет, ценящие простоту и удобство онлайн-заказа.
+        </div>
+    </div>
+
+</div>
+
+<style>
+.tech-block {
+    width: 900px;
+    max-width: 90vw;
+    margin: 0 auto;
+    padding: 45px;
+    background: var(--django-white);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--django-border);
+}
+
+.tech-block.accent {
+    border-left: 4px solid var(--django-gold);
+}
+
+/* СПИСОК БЕЗ ТОЧЕК */
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.feature-item {
+    padding: 8px 0;
+    font-size: 1.1rem;
+    color: #000000; /* был var(--django-text-light) */
+}
+
+/* 🖱️ HOVER НА ЭЛЕМЕНТАХ СПИСКА */
+.feature-item:hover {
+    color: var(--django-white);
+    background: var(--django-dark);
+}
+
+/* 🖱️ HOVER НА КАРТОЧКАХ */
+.user-card:hover, .admin-card:hover {
+    border-color: var(--django-dark) !important;
+}
+
+.user-card, .admin-card {
+    border: 2px solid var(--django-border) !important;
+    padding: 35px;
+    border-radius: 16px;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,31 @@
+
+.main-section {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(50, 50, 50, 0.03);
+  margin-bottom: 28px;
+  padding: 0;
+}
+
+.main-section.first-section {
+  height: 340px !important;
+  overflow: hidden;
+}
+
+.home-flex-section {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 0;
+}
+
+.home-slider-col {
+  flex: 1 1 auto;
+  border-radius: 0 12px 12px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.section-spacing {
+  margin-bottom: 28px;
+}

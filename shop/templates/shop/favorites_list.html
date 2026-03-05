@@ -1,0 +1,173 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="favorites-wrapper">
+  <!-- Мобильная версия -->
+  <div class="d-block d-md-none">
+    <div class="favorites-header-mobile px-3 py-3 mb-3">
+      <div class="d-flex align-items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#FFC93B" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"/>
+        </svg>
+        <h4 class="mb-0 ms-2" style="color:#232323; font-weight:700; font-size:1.3rem;">Избранное</h4>
+      </div>
+    </div>
+
+    {% if favorite_products %}
+    <div class="favorites-list-mobile px-3 pb-3">
+      {% for prod in favorite_products %}
+      <a href="{{ prod.get_absolute_url }}" class="favorite-card-mobile d-block text-decoration-none mb-3">
+        <div class="d-flex align-items-center p-3 bg-white rounded-3 shadow-sm" style="border:1px solid #f0f0f0;">
+          <!-- Фото -->
+          <img src="{{ prod.image.url }}"
+               alt="{{ prod.name }}"
+               class="favorite-img rounded-2 me-3 flex-shrink-0"
+               style="width:68px; height:68px; object-fit:cover; border:1px solid #e5e5e5;">
+
+          <!-- Текст: ТОЛЬКО название, без бренда -->
+          <div class="flex-grow-1 overflow-hidden me-3">
+            <div class="favorite-title fw-semibold" style="color:#232323; font-size:0.95rem; line-height:1.35;">
+              {{ prod.name|truncatechars:50 }}
+            </div>
+          </div>
+
+          <!-- Цена -->
+          <div class="text-end flex-shrink-0">
+            <div class="favorite-price fw-bold" style="color:#232323; font-size:1.15rem; white-space:nowrap;">
+              {{ prod.price|floatformat:0 }}<span style="font-size:0.9rem;"> ₽</span>
+            </div>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="px-3 pb-4">
+      <form method="post" action="{% url 'shop:clear_favorites' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-warning w-100 py-2 rounded-pill fw-semibold" style="font-size:1.05rem;">
+          🗑️ Очистить избранное ({{ favorite_products|length }})
+        </button>
+      </form>
+    </div>
+
+    {% else %}
+    <div class="text-center py-5 px-4">
+      <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" fill="#ddd" viewBox="0 0 16 16" class="mb-3">
+        <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"/>
+      </svg>
+      <h5 class="text-muted mb-2">Избранное пусто</h5>
+      <p class="text-muted small mb-3">Добавьте товары, нажав на ❤️</p>
+      <a href="{% url 'shop:catalog' %}" class="btn btn-warning px-4 py-2 rounded-pill">Перейти в каталог</a>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Десктопная версия -->
+  <div class="d-none d-md-block py-4">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+          <div class="card border-0 shadow-sm rounded-4" style="background:#FBFAF5;">
+            <div class="card-body p-4">
+              <!-- Заголовок -->
+              <div class="d-flex align-items-center mb-4 pb-3 border-bottom">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="#FFC93B" viewBox="0 0 16 16">
+                  <path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"/>
+                </svg>
+                <h4 class="mb-0 ms-3" style="color:#232323; font-weight:700; font-size:1.6rem; letter-spacing:-0.5px;">
+                  Избранное
+                </h4>
+              </div>
+
+              {% if favorite_products %}
+              <!-- Список товаров -->
+              <div class="favorites-list-desktop">
+                {% for prod in favorite_products %}
+                <div class="favorite-item-desktop mb-3 pb-3 {% if not forloop.last %}border-bottom{% endif %}">
+                  <a href="{{ prod.get_absolute_url }}" class="d-flex align-items-center text-decoration-none py-2">
+                    <!-- Фото -->
+                    <img src="{{ prod.image.url }}"
+                         alt="{{ prod.name }}"
+                         class="rounded-2 me-4 flex-shrink-0"
+                         style="width:80px; height:80px; object-fit:cover; border:1px solid #e0e0e0;">
+
+                    <!-- Название БЕЗ бренда -->
+                    <div class="flex-grow-1 pe-4 overflow-hidden">
+                      <div class="fw-semibold" style="color:#232323; font-size:1.2rem; line-height:1.3;">
+                        {{ prod.name }}
+                      </div>
+                    </div>
+
+                    <!-- Цена -->
+                    <div class="text-end flex-shrink-0 ms-3">
+                      <div class="fw-bold" style="color:#232323; font-size:1.6rem; white-space:nowrap;">
+                        {{ prod.price|floatformat:0 }} <span style="font-size:1.2rem;">₽</span>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                {% endfor %}
+              </div>
+
+              <!-- Кнопка очистки -->
+              <div class="mt-4 pt-3 text-end">
+                <form method="post" action="{% url 'shop:clear_favorites' %}" class="d-inline">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-warning px-5 py-2 rounded-pill fw-semibold" style="font-size:1.1rem;">
+                    🗑️ Очистить избранное ({{ favorite_products|length }})
+                  </button>
+                </form>
+              </div>
+
+              {% else %}
+              <!-- Пустое состояние -->
+              <div class="text-center py-5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" fill="#ddd" viewBox="0 0 16 16" class="mb-3">
+                  <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"/>
+                </svg>
+                <h5 class="text-muted mb-2">Избранное пусто</h5>
+                <p class="text-muted mb-4">Добавьте товары, нажав на сердечко в карточке</p>
+                <a href="{% url 'shop:catalog' %}" class="btn btn-warning px-5 py-3 rounded-pill fw-semibold" style="font-size:1.1rem;">
+                  Перейти в каталог
+                </a>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Мобильная версия */
+@media (max-width: 767.98px) {
+  .favorites-wrapper {
+    padding-bottom: 80px; /* Отступ для нижней панели */
+  }
+
+  .favorite-card-mobile:active {
+    opacity: 0.7;
+  }
+
+  .favorite-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Десктопная версия */
+@media (min-width: 768px) {
+  .favorite-item-desktop a:hover {
+    opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+}
+</style>
+{% endblock %}

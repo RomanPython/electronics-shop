@@ -1,0 +1,232 @@
+.orders-container {
+padding: 40px 20px;
+min-height: calc(100vh - 200px);
+}
+
+.orders-title {
+font-size: 1.8rem;
+font-weight: 700;
+color: #232323;
+margin-bottom: 30px;
+}
+
+.orders-desktop {
+display: block;
+}
+
+.orders-mobile {
+display: none;
+}
+
+.order-row {
+cursor: pointer;
+transition: all 0.2s ease;
+}
+
+.order-row:hover {
+background-color: #fffbf0 !important;
+}
+
+.order-row.active {
+background-color: #fff9e6 !important;
+border-left: 4px solid #ffc93b;
+}
+
+.order-detail-card {
+border-radius: 18px;
+border: none;
+box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.back-btn {
+border-radius: 12px;
+padding: 12px 24px;
+font-weight: 600;
+transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+background: #f8f9fa;
+border-color: #ffc93b;
+transform: translateY(-1px);
+}
+
+.badge-delivery {
+background-color: #ffc93b !important;
+color: #232323 !important;
+}
+
+/* Мобильная версия карточки */
+@media (max-width: 768px) {
+.orders-container {
+  padding: 20px 16px;
+}
+
+.orders-title {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.orders-desktop {
+  display: none !important;
+}
+
+/* Показываем мобильные карточки */
+.orders-mobile {
+  display: block;
+}
+
+.order-card-mobile {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.order-card-mobile:hover {
+  border-color: #ffc93b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.order-number {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #232323;
+}
+
+.order-status-badge {
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.order-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.order-card-footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-total {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #232323;
+}
+
+.order-arrow {
+  color: #ffc93b;
+  font-size: 1.2rem;
+}
+
+/* Детальный просмотр на мобильном */
+.order-detail-mobile {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  z-index: 9999;
+  overflow-y: auto;
+  display: none;
+  animation: slideIn 0.3s ease;
+}
+
+.order-detail-mobile.show {
+  display: block;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.order-detail-header-mobile {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  padding: 16px;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 10;
+}
+
+.back-btn-mobile {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #232323;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.order-detail-title-mobile {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+  flex: 1;
+}
+
+.order-detail-content-mobile {
+  padding: 16px;
+}
+
+.back-btn {
+  width: 100%;
+  margin-top: 20px;
+}
+}
+
+@media (max-width: 480px) {
+.orders-container {
+  padding: 16px 12px;
+}
+
+.order-card-mobile {
+  padding: 14px;
+}
+}
+
+.orders-container * {
+    transition-property: background-color, border-color, color !important;
+    transition-duration: 0s !important;
+    transform: none !important;
+    animation: none !important;
+}
+
+.orders-container *:hover {
+    transform: none !important;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(0); }
+    to { transform: translateX(0); }
+}

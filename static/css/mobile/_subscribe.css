@@ -1,0 +1,184 @@
+
+.subscribe-block {
+  background: #f8f9fa !important;
+  border: 2px dashed #ffc93b !important;
+  margin-bottom: 1.5rem !important;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 767px) {
+  .subscribe-block {
+    border-radius: 12px !important;
+    padding: 1.25rem 1.25rem 0.75rem 1.25rem !important;
+    margin-bottom: 0 !important;
+  }
+
+  .subscribe-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .subscribe-icon-wrapper {
+    margin-bottom: 0.75rem !important;
+  }
+
+  .subscribe-icon-main {
+    font-size: 2rem !important;
+    color: #ffc93b !important;
+  }
+
+  .subscribe-text {
+    width: 100% !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .subscribe-title {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.35rem !important;
+    line-height: 1.3 !important;
+    color: #232323 !important;
+  }
+
+  .subscribe-subtitle {
+    font-size: 0.9rem !important;
+    line-height: 1.4 !important;
+    color: #6c757d !important;
+    margin: 0 !important;
+  }
+
+  .subscribe-form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Поле email */
+  .subscribe-input {
+    width: 100% !important;
+    max-width: none !important;
+    border-radius: 12px !important;
+    font-size: 0.95rem !important;
+    padding: 0.75rem 1rem !important;
+    border: 2px solid #e0e0e0 !important;
+  }
+
+  .subscribe-input:focus {
+    border-color: #ffc93b !important;
+    box-shadow: 0 0 0 0.2rem rgba(255, 201, 59, 0.25) !important;
+    outline: none !important;
+  }
+
+  /* Кнопка - на всю ширину */
+  .subscribe-btn {
+    width: 100% !important;
+    min-height: 48px !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1.5rem !important;
+    margin: 0 !important;
+    margin-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    border: none !important;
+    background: #ffc93b !important;
+    color: #232323 !important;
+  }
+
+  /* Показываем текст на мобильных */
+  .subscribe-btn .btn-text {
+    display: inline !important;
+  }
+
+  /* Скрываем иконку */
+  .subscribe-btn .btn-icon {
+    display: none !important;
+  }
+
+  .subscribe-btn:hover,
+  .subscribe-btn:active {
+    background: #e0ac08 !important;
+  }
+}
+
+/* Десктоп */
+
+@media (min-width: 768px) {
+  .subscribe-block {
+    border-radius: 0 !important;
+    padding: 1.5rem 2rem !important;
+  }
+
+  .subscribe-content {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+  }
+
+  .subscribe-icon-wrapper {
+    margin-right: 1.5rem !important;
+  }
+
+  .subscribe-icon-main {
+    font-size: 2.4rem !important;
+    color: #ffc93b !important;
+  }
+
+  .subscribe-text {
+    flex-grow: 1 !important;
+  }
+
+  .subscribe-title {
+    font-size: 1.75rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  .subscribe-subtitle {
+    font-size: 1rem !important;
+    color: #6c757d !important;
+    margin: 0 !important;
+  }
+
+  /* Форма - горизонтальная */
+  .subscribe-form {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 0.75rem !important;
+    margin-left: 1.5rem !important;
+  }
+
+  .subscribe-input {
+    max-width: 250px !important;
+    border-radius: 24px !important;
+    padding: 0.75rem 1.25rem !important;
+    font-size: 1rem !important;
+    border: 2px solid #e0e0e0 !important;
+  }
+
+  .subscribe-btn {
+    border-radius: 24px !important;
+    padding: 0.75rem 1.5rem !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    background: #ffc93b !important;
+    color: #232323 !important;
+    border: none !important;
+  }
+
+  .subscribe-btn .btn-text {
+    display: inline !important;
+  }
+
+  /* Скрываем иконку */
+  .subscribe-btn .btn-icon {
+    display: none !important;
+  }
+}

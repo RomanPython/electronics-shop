@@ -1,0 +1,270 @@
+<style>
+  /* Мобильная адаптация фильтров */
+  @media (max-width: 768px) {
+    #filtersForm {
+      max-width: 100% !important;
+    }
+
+    .filter-section {
+      margin-bottom: 12px !important;
+    }
+
+    .filter-header {
+      font-size: 1.1rem !important;
+      padding: 10px 14px !important;
+    }
+
+    .filter-header .filter-toggle-icon {
+      margin-right: 8px;
+    }
+
+    .filters-scroll {
+      padding: 8px 4px !important;
+    }
+
+    .filter-section .form-check {
+      padding: 8px 14px !important;
+      margin-bottom: 4px !important;
+    }
+
+    .filter-section .form-check input[type="checkbox"] {
+      min-width: 20px !important;
+      min-height: 20px !important;
+      margin-right: 12px !important;
+    }
+
+    .filter-section .form-check span {
+      font-size: 1rem !important;
+      line-height: 1.4;
+    }
+
+    .filter-reset-link {
+      font-size: 1rem !important;
+      padding: 12px 16px !important;
+    }
+  }
+</style>
+
+<form method="get" id="filtersForm" style="max-width:270px;">
+  {% if query %}
+    <input type="hidden" name="q" value="{{ query }}">
+  {% endif %}
+
+    <!-- скрытые поля для цены -->
+  {% if price_min %}
+    <input type="hidden" name="price_min" value="{{ price_min }}">
+  {% endif %}
+  {% if price_max %}
+    <input type="hidden" name="price_max" value="{{ price_max }}">
+  {% endif %}
+
+  <!-- БРЕНДЫ -->
+  {% if brands %}
+  <div class="filter-section mb-3">
+    <h5 class="filter-header mb-0 d-flex justify-content-between align-items-center"
+        data-bs-toggle="collapse" data-bs-target="#filterBrands">
+      <span>Бренд</span>
+      <i class="bi bi-chevron-down filter-toggle-icon"></i>
+    </h5>
+    <div id="filterBrands" class="collapse">
+      <div class="filters-scroll" style="max-height:115px; overflow-y:auto; background:#fff; border-radius:6px; padding:4px 0;">
+        {% for brand in brands %}
+        <label class="form-check d-flex align-items-center mb-1" style="font-weight:400;">
+          <input type="checkbox" name="brand" value="{{ brand }}"
+                 {% if brand in selected_brands %}checked{% endif %}
+                 style="accent-color:#ffc93b; min-width:17px; min-height:17px; margin-right:9px;">
+          <span class="small">{{ brand }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if filters_type == 'smartphone' %}
+  <!-- Модели (смартфоны) -->
+  <div class="filter-section mb-3">
+    <h5 class="filter-header mb-0 d-flex justify-content-between align-items-center"
+        data-bs-toggle="collapse" data-bs-target="#filterModels">
+      <span>Модель устройства</span>
+      <i class="bi bi-chevron-down filter-toggle-icon"></i>
+    </h5>
+    <div id="filterModels" class="collapse">
+      <div class="filters-scroll" style="max-height:115px; overflow-y:auto; background:#fff; border-radius:6px; padding:4px 0;">
+        {% for model in models %}
+        <label class="form-check d-flex align-items-center mb-1" style="font-weight:400;">
+          <input type="checkbox" name="model" value="{{ model }}"
+                 {% if model in selected_models %}checked{% endif %}
+                 style="accent-color:#ffc93b; min-width:17px; min-height:17px; margin-right:9px;">
+          <span class="small">{{ model }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ЦВЕТ -->
+  <div class="filter-section mb-3">
+    <h5 class="filter-header mb-0 d-flex justify-content-between align-items-center"
+        data-bs-toggle="collapse" data-bs-target="#filterColors">
+      <span>Цвет</span>
+      <i class="bi bi-chevron-down filter-toggle-icon"></i>
+    </h5>
+    <div id="filterColors" class="collapse">
+      <div class="filters-scroll" style="max-height:115px; overflow-y:auto; background:#fff; border-radius:6px; padding:4px 0;">
+        {% for color in colors %}
+        <label class="form-check d-flex align-items-center mb-1" style="font-weight:400;">
+          <input type="checkbox" name="color" value="{{ color }}"
+                 {% if color in selected_colors %}checked{% endif %}
+                 style="accent-color:#ffc93b; min-width:17px; min-height:17px; margin-right:9px;">
+          <span class="small">{{ color }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ПАМЯТЬ -->
+  <div class="filter-section mb-3">
+    <h5 class="filter-header mb-0 d-flex justify-content-between align-items-center"
+        data-bs-toggle="collapse" data-bs-target="#filterStorage">
+      <span>Память</span>
+      <i class="bi bi-chevron-down filter-toggle-icon"></i>
+    </h5>
+    <div id="filterStorage" class="collapse">
+      <div class="mb-3 pe-2">
+        {% for storage in storages %}
+        <label class="form-check d-flex align-items-center mb-1" style="font-weight:400;">
+          <input type="checkbox" name="storage" value="{{ storage }}"
+                 {% if storage in selected_storages %}checked{% endif %}
+                 style="accent-color:#ffc93b; min-width:17px; min-height:17px; margin-right:9px;">
+          <span class="small">{{ storage }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {% elif filters_type == 'smartwatch' %}
+  <!-- МОДЕЛИ (часы) -->
+  <div class="filter-section mb-3">
+    <h5 class="filter-header mb-0 d-flex justify-content-between align-items-center"
+        data-bs-toggle="collapse" data-bs-target="#filterModels">
+      <span>Модель устройства</span>
+      <i class="bi bi-chevron-down filter-toggle-icon"></i>
+    </h5>
+    <div id="filterModels" class="collapse">
+      <div class="filters-scroll" style="max-height:115px; overflow-y:auto; background:#fff; border-radius:6px; padding:4px 0;">
+        {% for model in models %}
+        <label class="form-check d-flex align-items-center mb-1" style="font-weight:400;">
+          <input type="checkbox" name="model" value="{{ model }}"
+                 {% if model in selected_models %}checked{% endif %}
+                 style="accent-color:#ffc93b; min-width:17px; min-height:17px; margin-right:9px;">
+          <span class="small">{{ model }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ЦВЕТ -->
+  <div class="filter-section mb-3">
+    <h5 class="filter-header mb-0 d-flex justify-content-between align-items-center"
+        data-bs-toggle="collapse" data-bs-target="#filterColors">
+      <span>Цвет</span>
+      <i class="bi bi-chevron-down filter-toggle-icon"></i>
+    </h5>
+    <div id="filterColors" class="collapse">
+      <div class="filters-scroll" style="max-height:115px; overflow-y:auto; background:#fff; border-radius:6px; padding:4px 0;">
+        {% for color in colors %}
+        <label class="form-check d-flex align-items-center mb-1" style="font-weight:400;">
+          <input type="checkbox" name="color" value="{{ color }}"
+                 {% if color in selected_colors %}checked{% endif %}
+                 style="accent-color:#ffc93b; min-width:17px; min-height:17px; margin-right:9px;">
+          <span class="small">{{ color }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- РАЗМЕР ЦИФЕРБЛАТА -->
+  <div class="filter-section mb-3">
+    <h5 class="filter-header mb-0 d-flex justify-content-between align-items-center"
+        data-bs-toggle="collapse" data-bs-target="#filterDialSize">
+      <span>Размер циферблата</span>
+      <i class="bi bi-chevron-down filter-toggle-icon"></i>
+    </h5>
+    <div id="filterDialSize" class="collapse">
+      <div class="filters-scroll" style="max-height:115px; overflow-y:auto; background:#fff; border-radius:6px; padding:4px 0;">
+        {% for size in dial_sizes %}
+        <label class="form-check d-flex align-items-center mb-1" style="font-weight:400;">
+          <input type="checkbox" name="dial_size" value="{{ size }}"
+                 {% if size in selected_dial_sizes %}checked{% endif %}
+                 style="accent-color:#ffc93b; min-width:17px; min-height:17px; margin-right:9px;">
+          <span class="small">{{ size }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- СКИДКИ -->
+  <div class="filter-section mb-3">
+    <h5 class="filter-header mb-0 d-flex justify-content-between align-items-center"
+        data-bs-toggle="collapse" data-bs-target="#filterSale">
+      <span>Скидки</span>
+      <i class="bi bi-chevron-down filter-toggle-icon"></i>
+    </h5>
+    <div id="filterSale" class="collapse">
+      <div class="mb-4">
+        <label class="form-check d-flex align-items-center mb-1" style="font-weight:400;">
+          <input type="checkbox" name="on_sale" value="true"
+                 {% if request.GET.on_sale == 'true' %}checked{% endif %}
+                 style="accent-color:#ffc93b; min-width:17px; min-height:17px; margin-right:9px;">
+          <span class="small">Товары со скидкой</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- НАЛИЧИЕ -->
+  <div class="filter-section mb-3">
+    <h5 class="filter-header mb-0 d-flex justify-content-between align-items-center"
+        data-bs-toggle="collapse" data-bs-target="#filterAvailability">
+      <span>Наличие</span>
+      <i class="bi bi-chevron-down filter-toggle-icon"></i>
+    </h5>
+    <div id="filterAvailability" class="collapse">
+      <div class="mb-4">
+        <label class="form-check d-flex align-items-center mb-1" style="font-weight:400;">
+          <input type="checkbox" name="in_stock" value="true"
+                 {% if request.GET.in_stock == 'true' %}checked{% endif %}
+                 style="accent-color:#ffc93b; min-width:17px; min-height:17px; margin-right:9px;">
+          <span class="small">В наличии</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- КНОПКА СБРОСА -->
+  {% if category %}
+  <a href="{% url 'shop:product_list_by_category' category.slug %}"
+     class="btn btn-outline-dark w-100 mb-2 fw-bold filter-reset-link text-center"
+     style="letter-spacing:0.3px;">Сбросить фильтры</a>
+  {% else %}
+  <a href="{% url 'shop:catalog' %}"
+     class="btn btn-outline-dark w-100 mb-2 fw-bold filter-reset-link text-center"
+     style="letter-spacing:0.3px;">Сбросить фильтры</a>
+  {% endif %}
+</form>
+
+<script>
+  // Автоотправка формы при изменении чекбоксов
+  document.querySelectorAll('#filtersForm input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', function() {
+      document.getElementById('filtersForm').submit();
+    });
+  });
+</script>

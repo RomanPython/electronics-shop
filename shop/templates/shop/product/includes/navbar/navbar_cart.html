@@ -1,0 +1,21 @@
+<!-- Корзина для десктопа -->
+<a href="{% url 'shop:cart_detail' %}"
+   class="btn btn-warning d-none d-md-flex align-items-center fw-bold"
+   id="cart-header"
+   style="border-radius:22px; font-size:1.08rem;">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="#232323" viewBox="0 0 24 24" width="26" height="26" class="me-2">
+    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM17 18c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM6.31 6L5.21 2H2V0h3.6a1 1 0 0 1 .96.73L7.25 6H21l-2.1 9H8.53l.47 2h9.91v2H9a1 1 0 0 1-.96-.74L5.21 6H6.31z"/>
+  </svg>
+
+  <span>Сумма: <span id="cart-total-value">{{ cart_total|floatformat:0 }}</span> ₽</span>
+  <span id="cart-count-badge" class="badge bg-dark ms-2"
+        style="font-size:1rem; border-radius:12px;">{{ cart_item_count|default:'0' }}</span>
+</a>
+
+<style>
+  @media (max-width: 767px) {
+    #cart-header {
+      display: none !important;
+    }
+  }
+</style>

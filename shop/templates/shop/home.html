@@ -1,0 +1,19 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block content %}
+
+{% include "shop/home/base_home_style.html" %}
+
+<div class="main-section first-section home-flex-section">
+  {% include "shop/home/hero_menu.html" %}
+  {% include "shop/home/hero_slider.html" %}
+</div>
+
+{% include "shop/home/sales_block.html" %}
+{% include "shop/home/novelty_block.html" %}
+{% include "shop/home/subscribe_block.html" %}
+
+
+{% endblock content %}
+

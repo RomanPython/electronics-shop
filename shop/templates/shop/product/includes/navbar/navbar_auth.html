@@ -1,0 +1,23 @@
+{% if user.is_authenticated %}
+  <span class="navbar-text me-2 text-white d-none d-md-inline">Здравствуйте, {{ user.first_name }}</span>
+  <form id="logout-form" action="{% url 'shop:logout' %}?next=/" method="post" style="display:inline">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-outline-light btn-sm">Выйти</button>
+  </form>
+{% else %}
+  <a href="{% url 'shop:login' %}" class="btn btn-outline-warning btn-sm me-2 fw-bold login-btn">Войти</a>
+
+  <a href="{% url 'shop:register' %}" class="btn btn-warning btn-sm fw-bold login-btn">Регистрация</a>
+{% endif %}
+
+<style>
+a.login-btn.btn-outline-warning:hover {
+    color: #000000 !important;
+    border-color: #ffc107 !important;
+}
+a.login-btn.btn-warning:hover {
+    color: #000000 !important;
+    border-color: #ffc107 !important;
+}
+
+</style>

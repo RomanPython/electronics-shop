@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMARTSIB - Слайд {{ slide }}</title>
+    <link rel="stylesheet" href="{% static 'css/presentation.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="slide-header">
+        <nav class="slide-nav">
+            <a href="{% url 'shop:home' %}" class="nav-home" title="На главную" aria-label="Перейти на главную страницу">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9,22 9,12 15,12 15,22"></polyline>
+                </svg>
+            </a>
+
+            <a href="{% url 'shop:presentation' 1 %}" class="{% if slide == 1 %}nav-active{% endif %}">Start</a>
+            <a href="{% url 'shop:presentation' 2 %}" class="{% if slide == 2 %}nav-active{% endif %}">О проекте</a>
+            <a href="{% url 'shop:presentation' 3 %}" class="{% if slide == 3 %}nav-active{% endif %}">Стек</a>
+            <a href="{% url 'shop:presentation' 4 %}" class="{% if slide == 4 %}nav-active{% endif %}">Интерфейс</a>
+            <a href="{% url 'shop:presentation' 5 %}" class="{% if slide == 5 %}nav-active{% endif %}">База данных</a>
+            <a href="{% url 'shop:presentation' 6 %}" class="{% if slide == 6 %}nav-active{% endif %}">User Flow</a>
+            <a href="{% url 'shop:presentation' 7 %}" class="{% if slide == 7 %}nav-active{% endif %}">Развитие</a>
+            <a href="{% url 'shop:presentation' 8 %}" class="{% if slide == 8 %}nav-active{% endif %}">End</a>
+        </nav>
+    </header>
+
+    <main class="slide-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% if slide > 1 %}
+    <a href="{% url 'shop:presentation' slide|add:'-1' %}" class="slide-arrow prev" title="Предыдущий слайд">‹</a>
+    {% endif %}
+    {% if slide < 8 %}
+    <a href="{% url 'shop:presentation' slide|add:'1' %}" class="slide-arrow next" title="Следующий слайд">›</a>
+    {% endif %}
+
+    <div class="slide-footer">
+        {{ slide }} / 8
+    </div>
+</body>
+</html>

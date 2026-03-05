@@ -1,0 +1,229 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container my-4">
+
+  {% if not user.is_authenticated %}
+  <div class="alert alert-warning d-flex justify-content-between align-items-center mb-4 px-4 py-2 shadow rounded-4" style="max-width:620px;margin:auto;">
+    <div>
+      <strong>Уже регистрировались?</strong>
+      <span class="d-block small mt-1" style="color:#9b8700;">
+        Бонусные баллы, отслеживание заказа, клубная программа.
+      </span>
+    </div>
+    <a href="{% url 'shop:login' %}" class="btn btn-warning fw-bold ms-3 py-1 px-4">Войти</a>
+  </div>
+  {% endif %}
+
+  <form method="post" autocomplete="off" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+    {% endif %}
+    {% for field in form.visible_fields %}
+      {% for error in field.errors %}
+        <div class="alert alert-danger">{{ error }}</div>
+      {% endfor %}
+    {% endfor %}
+
+    <div class="row gy-3">
+      <div class="col-lg-7 mb-1">
+
+        <div class="row g-3">
+          <!-- Способы получения и оплаты -->
+          <div class="col-7">
+            <div class="bg-white shadow rounded-4 p-3">
+              <h6 class="fw-bold mb-2">Способы получения</h6>
+              <div class="form-check mb-1">
+                <input class="form-check-input" type="radio" name="delivery_method" id="pickup1" value="pickup" checked>
+                <label class="form-check-label" for="pickup1">
+                  Самовывоз из магазина ул. Ленина 1<br>
+                  <small>Подтверждение заказа от менеджера</small><br>
+                  <small>Стоимость: <span style="color:#21cc56">Бесплатно</span>; <span class="text-muted">срок: 15&nbsp;мин</span></small>
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="delivery_method" id="courier" value="courier">
+                <label class="form-check-label" for="courier">
+                  Доставка курьером<br>
+                  <small>Бесплатно от 18000 руб, иначе 400 руб</small>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="col-5">
+            <div class="bg-white shadow rounded-4 p-3 h-100">
+              <h6 class="fw-bold mb-2">Способ оплаты</h6>
+              <div class="form-check mb-1">
+                <input class="form-check-input" type="radio" name="payment_method" id="cash" value="cash" checked>
+                <label class="form-check-label" for="cash">Наличными при получении</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment_method" id="card" value="card">
+                <label class="form-check-label" for="card">Банковской картой при получении</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Контактные данные -->
+        <div class="p-4 mt-3 bg-white shadow rounded-4" style="max-width:800px;">
+          <h5 class="mb-3 fw-semibold">Контактные данные</h5>
+          <div class="row">
+            <!-- Левая колонка: имя, фамилия, e-mail -->
+            <div class="col-md-6">
+              <div class="mb-2">
+                <label class="form-label">Имя</label>
+                {{ form.first_name }}
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Фамилия</label>
+                {{ form.last_name }}
+              </div>
+              <div class="mb-2">
+                <label class="form-label">E-mail</label>
+                {{ form.email }}
+              </div>
+              <div class="form-check mt-3">
+                <input class="form-check-input" type="checkbox" id="subscribe" name="subscribe">
+                <label class="form-check-label" for="subscribe">
+                  Подписаться на рассылку выгодных предложений
+                </label>
+              </div>
+            </div>
+            <!-- Правая колонка: индекс, город, адрес -->
+            <div class="col-md-6" id="delivery-columns" style="display:none;">
+              <div class="mb-2">
+                <label class="form-label">Индекс</label>
+                {{ form.postal_code }}
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Город</label>
+                {{ form.city }}
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Адрес</label>
+                {{ form.address }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ПРАВАЯ КОЛОНКА: ВАШ ЗАКАЗ -->
+      <div class="col-lg-5 col-xl-4 ms-auto">
+        <div class="p-4 bg-white shadow rounded-4 sticky-top" style="top:2.5rem;">
+          <h5 class="mb-3 fw-bold">Ваш заказ</h5>
+
+<!-- Мобильная версия.Сворачиваемый блок -->
+<div class="d-md-none">
+  <!-- Кнопка раскрытия -->
+  <div class="order-summary-toggle" id="orderSummaryToggle">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <span class="fw-semibold">{{ cart_items|length }} товар(ов)</span>
+        <span class="text-muted mx-2">•</span>
+        <span class="text-muted small">Скидка: 0 ₽</span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="fw-bold fs-5" style="color: #ffc93b;">{{ cart_total|floatformat:0 }} ₽</span>
+        <i class="bi bi-chevron-down toggle-icon"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Список товаров -->
+  <div class="order-items-collapse" id="orderItemsCollapse">
+    {% for product, qty in cart_items %}
+    <div class="order-item-mobile-card">
+      {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="order-item-mobile-img">
+      {% endif %}
+      <div class="order-item-mobile-info">
+        <div class="order-item-mobile-name">{{ product.name }}</div>
+        <div class="order-item-mobile-meta">
+          <span class="text-muted">{{ qty }} × {{ product.price|floatformat:0 }} ₽</span>
+        </div>
+        <div class="order-item-mobile-total">
+          {% widthratio product.price 1 qty %} ₽
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+          <!-- Десктоп -->
+          <ul class="list-unstyled d-none d-md-block">
+            {% for product, qty in cart_items %}
+              <li class="mb-2 d-flex align-items-center">
+                {% if product.image %}
+                  <img src="{{ product.image.url }}" alt="{{ product.name }}" width="48" height="48"
+                       class="rounded border me-2" style="object-fit:contain;">
+                {% endif %}
+                <div>
+                  <div class="small">{{ product.name }}</div>
+                  <div class="text-secondary small">{{ qty }} шт × {{ product.price }} ₽</div>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+
+          <!-- Итоговая сумма -->
+          <div class="mb-1 mt-3">
+            <span class="text-muted">Скидка:</span> <span>0 ₽</span><br>
+            <span class="fw-bold">К оплате: {{ cart_total }} ₽</span>
+          </div>
+
+          <!-- Комментарий -->
+          <div class="mb-2">
+            <label for="comment" class="form-label small">Комментарии к заказу:</label>
+            <textarea id="comment" name="comment" class="form-control" rows="2"></textarea>
+          </div>
+
+          <!-- Кнопка оформления -->
+          <button type="submit" class="btn btn-warning w-100 fw-bold btn-lg mt-1">Оформить заказ</button>
+          <div class="mt-2 small text-secondary">
+            Нажимая на кнопку, вы соглашаетесь с условиями <a href="#">договора оферты</a>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+// Показ/скрытие полей доставки
+function toggleDeliveryColumns() {
+  var pickup = document.getElementById('pickup1');
+  var deliveryColumns = document.getElementById('delivery-columns');
+  if (pickup && pickup.checked) {
+    deliveryColumns.style.display = 'none';
+  } else {
+    deliveryColumns.style.display = '';
+  }
+}
+document.querySelectorAll('input[name="delivery_method"]').forEach(function(elem) {
+  elem.addEventListener('change', toggleDeliveryColumns);
+});
+toggleDeliveryColumns();
+
+// Сворачивание/разворачивание списка заказа (МОБИЛЬНЫЕ)
+document.addEventListener('DOMContentLoaded', function() {
+  const toggle = document.getElementById('orderSummaryToggle');
+  const collapse = document.getElementById('orderItemsCollapse');
+  const icon = toggle ? toggle.querySelector('.toggle-icon') : null;
+
+  if (toggle && collapse && icon) {
+    toggle.addEventListener('click', function() {
+      collapse.classList.toggle('expanded');
+      icon.classList.toggle('rotated');
+    });
+  }
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "slides/base_slide.html" %}
+
+{% block content %}
+<div class="slide-container">
+
+    <h1 class="h1-title">USER FLOW</h1>
+
+    <div class="tech-block accent" style="margin-bottom: 25px;">
+        <h3 class="h3-section" style="margin-bottom: 15px;">Что можно делать без регистрации:</h3>
+        <div class="text-small" style="line-height: 1.6;">
+            <div style="margin-bottom: 12px;">✅ Смотреть товары</div>
+            <div style="margin-bottom: 12px;">✅ Фильтровать товары</div>
+            <div style="margin-bottom: 12px;">✅ Купить в один клик выбранный товар</div>
+            <div style="margin-bottom: 12px;">✅ Читать блог</div>
+            <div style="margin-bottom: 12px;">✅ Подписаться на рассылку</div>
+            <div style="margin-bottom: 12px;">✅ Смотреть список просмотренных товаров</div>
+        </div>
+    </div>
+
+    <div class="tech-block accent" style="margin-bottom: 25px;">
+        <h3 class="h3-section" style="margin-bottom: 15px;">Что нельзя делать без регистрации:</h3>
+        <div class="text-small" style="line-height: 1.6;">
+            <div style="margin-bottom: 12px;">❌ Кидать товар в корзину</div>
+            <div style="margin-bottom: 12px;">❌ Добавлять в избранное</div>
+            <div style="margin-bottom: 12px;">❌ Оставлять комментарии к товарам</div>
+            <div style="margin-bottom: 12px;">❌ Оставлять комментарии в блоге</div>
+            <div style="margin-bottom: 12px;">❌ Заходить и редактировать профиль</div>
+        </div>
+    </div>
+
+</div>
+
+<style>
+.tech-block {
+    width: 900px;
+    max-width: 90vw;
+    margin: 0 auto;
+    padding: 45px;
+    background: var(--django-white);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--django-border);
+    color: #000000;
+}
+
+.tech-block.accent {
+    border-left: 4px solid var(--django-gold);
+}
+
+.text-small {
+    font-size: 1.1rem;
+    color: #000000;
+    line-height: 1.6;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,55 @@
+/* Каталог, сетка 2 колонки */
+@media (max-width: 767px) {
+  .col-lg-3.col-md-4 {
+    display: none !important;
+  }
+
+  .col-lg-9.col-md-8,
+  .col-12 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  .product-grid .row {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.75rem !important;
+  }
+
+  .product-grid .col {
+    flex: none !important;
+    max-width: none !important;
+  }
+
+  .product-card {
+    margin: 0 !important;
+    border-radius: 12px !important;
+  }
+
+  .product-card .card-body {
+    padding: 0.5rem !important;
+  }
+
+  .product-title {
+    font-size: 0.85rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .product-card .fw-bold {
+    font-size: 1rem !important;
+  }
+
+  .product-card img {
+    max-height: 140px !important;
+  }
+
+  .sort-panel {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+  }
+
+  .sort-panel select {
+    min-width: 100% !important;
+    font-size: 0.9rem !important;
+  }
+}

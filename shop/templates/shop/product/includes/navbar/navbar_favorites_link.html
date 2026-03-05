@@ -1,0 +1,10 @@
+<li class="nav-item position-relative" style="list-style:none; margin-left:20px;">
+  <a href="{% url 'shop:favorites_list' %}" class="nav-link px-2 position-relative" style="color:#FFC93B;font-size:1.45rem;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="#FFC93B" viewBox="0 0 16 16">
+      <path d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"/>
+    </svg>
+    {% if favorites_count %}
+    <span class="badge bg-warning text-dark position-absolute top-0 start-100 translate-middle" style="font-size:12.5px;border-radius:12px;">{{ favorites_count }}</span>
+    {% endif %}
+  </a>
+</li>

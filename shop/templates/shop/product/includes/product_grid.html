@@ -1,0 +1,9 @@
+{% load static %}
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-4">
+    {% for product in products %}
+        <div class="col">
+            {% include "shop/product/includes/product_card.html" with product=product %}
+        </div>
+    {% endfor %}
+</div>

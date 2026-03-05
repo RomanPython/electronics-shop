@@ -1,0 +1,433 @@
+/* базовые настройки */
+@media (max-width: 767px) {
+  body {
+    padding-top: 110px !important;
+    padding-bottom: 70px !important;
+    font-size: 0.95rem;
+  }
+
+  .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  main.container {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    min-height: auto !important;
+  }
+
+  .subscribe-block {
+    margin-bottom: 0 !important;
+  }
+
+  #desktop-footer,
+  footer#desktop-footer {
+    margin-top: 0 !important;
+    padding-top: 1rem !important;
+  }
+
+  .mobile-footer {
+    margin-top: 0 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Контейнер фильтров и сортировки */
+  .d-flex.justify-content-between.align-items-center.mb-3 {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 1rem !important;
+  }
+
+  /* Блок с ценой */
+  .price-filter-form {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .price-filter-form input[type="number"] {
+    flex: 1 !important;
+    max-width: 90px !important;
+    min-width: 0 !important;
+    font-size: 0.95rem !important;
+    padding: 0.5rem !important;
+  }
+
+  /* Кнопка OK */
+  .price-filter-form .btn {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.95rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* Dropdown */
+  #sortForm {
+    display: none !important;
+  }
+}
+
+/* Табы */
+
+@media (max-width: 767px) {
+  .sort-tabs-mobile {
+    display: flex !important;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.5rem 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .sort-tabs-mobile::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sort-tab {
+    background: #fff;
+    border: 2px solid #FFC93B;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-size: 0.9rem;
+    color: #232323;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .sort-tab.active {
+    background: #FFC93B;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  .sort-tab:hover {
+    border-color: #ffb700;
+    transform: translateY(-2px);
+  }
+}
+
+/* Десктоп */
+
+@media (min-width: 768px) {
+  .sort-tabs-mobile {
+    display: none !important;
+  }
+}
+
+/* Карточка товара моб. */
+
+@media (max-width: 767px) {
+  .product-detail-wrapper {
+    padding-bottom: 100px !important;
+  }
+
+  /* Кнопка "Вернуться" */
+  .back-btn {
+    font-size: 0.9rem !important;
+    padding: 0.5rem 1rem !important;
+  }
+
+  /* Название товара */
+  .product-title {
+    font-size: 1.3rem !important;
+    line-height: 1.3 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 0.75rem !important;
+  }
+
+  /* Блок рейтинга и наличия */
+  .rating-badge {
+    font-size: 0.95rem;
+    padding: 0.3rem 0.7rem;
+    background: #fff3cd;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  /* Бейдж наличия */
+  .stock-badge {
+    font-size: 0.9rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .stock-badge.in-stock {
+    background: #d1f2dc;
+    color: #0d6832;
+  }
+
+  .stock-badge.out-of-stock {
+    background: #f8d7da;
+    color: #721c24;
+  }
+
+  .stock-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* Цена товара */
+  .product-price {
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+    color: #232323;
+    margin: 0.5rem 0 1rem 0 !important;
+  }
+
+  /* Блок выбора цвета */
+  .color-selector-block {
+    margin-bottom: 1rem !important;
+  }
+
+  .color-label {
+    font-size: 1rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* кружки цветов (48x48px для лучшего тача) */
+  .color-circle-btn {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    border: 3px solid #ddd;
+    border-radius: 50%;
+    background: transparent;
+    padding: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .color-circle-btn.active {
+    border-color: #FFC93B;
+    border-width: 4px;
+    transform: scale(1.1);
+  }
+
+  .color-circle-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--color-hex, #dddddd);
+    display: block;
+  }
+
+  /* Аккордеон моделей */
+  .models-accordion {
+    margin-bottom: 1rem !important;
+  }
+
+  .models-toggle {
+    width: 100%;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #232323;
+    margin-bottom: 0.5rem;
+  }
+
+  .models-toggle i {
+    transition: transform 0.2s ease;
+  }
+
+  .models-toggle[aria-expanded="true"] i {
+    transform: rotate(180deg);
+  }
+
+  .models-list {
+    padding: 0.5rem 0;
+  }
+
+  .model-item {
+    padding: 0.6rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+  }
+
+  .model-item:hover {
+    background: #e9ecef;
+  }
+
+  .model-img {
+    width: 48px !important;
+    height: 48px !important;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    margin-right: 0.75rem;
+  }
+
+  .model-name {
+    font-size: 0.9rem;
+    color: #232323;
+  }
+
+  /* Описание товара на мобильных */
+  .product-description-mobile {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .product-description-mobile strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  /* Секция отзывов */
+  .reviews-section {
+    margin-bottom: 100px !important;
+  }
+
+  /* Галерея миниатюр */
+  .gallery-thumbnails {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .gallery-thumbnails::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery-thumb {
+    min-width: 60px !important;
+    min-height: 60px !important;
+  }
+}
+
+/* STICKY-ПАНЕЛЬ  */
+
+@media (max-width: 767px) {
+  .sticky-buy-panel {
+    position: fixed;
+    bottom: 80px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 2px solid #FFC93B;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 998; /* Меньше чем у bottom-nav (999) */
+    padding: 0.75rem 1rem;
+  }
+
+  .sticky-buy-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 100%;
+  }
+
+  .sticky-price-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .sticky-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #232323;
+    line-height: 1.2;
+  }
+
+  .sticky-stock {
+    font-size: 0.75rem;
+    color: #0d6832;
+    font-weight: 600;
+  }
+
+  .sticky-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .sticky-form {
+    margin: 0 !important;
+  }
+
+  .sticky-btn-cart,
+  .sticky-btn-one-click {
+    font-size: 0.9rem !important;
+    padding: 0.65rem 1rem !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    white-space: nowrap;
+    border-width: 2px !important;
+  }
+
+  .sticky-btn-cart {
+    background: #FFC93B !important;
+    border-color: #FFC93B !important;
+    color: #1a1a1a !important;
+    flex: 1;
+    max-width: 140px;
+  }
+
+  .sticky-btn-one-click {
+    background: transparent !important;
+    border-color: #FFC93B !important;
+    color: #232323 !important;
+    flex: 1;
+    max-width: 120px;
+  }
+
+  .sticky-btn-cart:disabled,
+  .sticky-btn-one-click:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .mobile-footer {
+    position: relative;
+    z-index: 999; /* Выше sticky-панели */
+    margin-bottom: 60px; /* Отступ для нижнего меню */
+    padding-bottom: 0 !important;
+  }
+
+  .reviews-section {
+    margin-bottom: 140px !important; /* 60px (bottom-nav) + 80px (sticky-панель) */
+  }
+
+  .product-detail-wrapper {
+    padding-bottom: 0 !important; /* Убираем лишний отступ */
+  }
+}
+
+/* Десктоп */
+
+@media (min-width: 768px) {
+  .sticky-buy-panel {
+    display: none !important;
+  }
+
+  .product-detail-wrapper {
+    padding-bottom: 0 !important;
+  }
+}

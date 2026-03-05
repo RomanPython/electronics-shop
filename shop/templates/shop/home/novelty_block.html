@@ -1,0 +1,48 @@
+{% load static %}
+
+<div class="main-section block-panel mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0" style="margin-left: 20px;">Новинки</h2>
+    </div>
+
+    <!-- Десктопная карусель -->
+    <div id="novelty-carousel" class="carousel slide d-none d-md-block" data-bs-ride="carousel"
+         data-bs-interval="999999" data-bs-wrap="false">
+        <div class="carousel-inner">
+            {% for product in latest_products %}
+            {% if forloop.counter0|divisibleby:5 %}
+            <div class="carousel-item{% if forloop.counter0 == 0 %} active{% endif %}">
+                <div class="row row-cols-1 row-cols-md-5 g-4">
+                    {% endif %}
+                    <div class="col">
+                        {% include "shop/product/includes/product_card.html" with product=product %}
+                    </div>
+                    {% if forloop.counter|divisibleby:5 or forloop.last %}
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#novelty-carousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Предыдущий</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#novelty-carousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Следующий</span>
+        </button>
+    </div>
+
+    <!-- Мобильный горизонтальный скролл на моб. -->
+    <div class="d-md-none position-relative">
+        <div class="mobile-products-scroll" id="mobile-novelty-scroll">
+            {% for product in latest_products %}
+            <div class="mobile-product-item">
+                {% include "shop/product/includes/product_card.html" with product=product %}
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>

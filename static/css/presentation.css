@@ -1,0 +1,284 @@
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --django-dark: #232323;
+    --django-gold: #ffc93b;
+    --django-gold-dark: #ffb700;
+    --django-bg: #f6f6f7;
+    --django-white: #f8f8ff;
+    --django-text-dark: #232323;
+    --django-text-light: #666666;
+    --django-border: #e5e5e5;
+    --border-radius: 12px;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+    background: var(--django-bg);
+    color: var(--django-text-dark);
+    line-height: 1.7;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.slide-header {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: var(--django-dark);
+    border-bottom: 1px solid rgba(255, 201, 59, 0.2);
+    z-index: 1000; padding: 16px 0;
+}
+
+.slide-nav {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 20px; display: flex; justify-content: center;
+    gap: 10px; flex-wrap: wrap;
+}
+
+.slide-nav a {
+    padding: 10px 22px;
+    color: #ffffff; font-weight: 600; font-size: 0.95rem;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    transition: all 0.25s ease;
+    white-space: nowrap; text-decoration: none;
+}
+
+.slide-nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 201, 59, 0.5);
+    color: var(--django-gold);
+}
+
+.slide-nav a.nav-active {
+    background: rgba(255, 201, 59, 0.15);
+    border-color: var(--django-gold);
+    color: var(--django-gold);
+}
+
+/* контент */
+.slide-main { margin-top: 75px; min-height: calc(100vh - 120px); padding-bottom: 80px; }
+
+.slide-container {
+    min-height: 70vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 60px 40px; max-width: 1200px; margin: 0 auto;
+    position: relative;
+}
+
+/* навигация */
+.slide-arrow {
+    position: fixed; top: 50%; transform: translateY(-50%);
+    width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: var(--django-dark); text-decoration: none; z-index: 1000;
+    transition: all 0.25s ease;
+    background: var(--django-white); border: 1px solid var(--django-border);
+    border-radius: var(--border-radius);
+}
+
+.slide-arrow:hover {
+    background: var(--django-dark); color: #ffffff;
+}
+.slide-arrow.prev { left: 30px; }
+.slide-arrow.next { right: 30px; }
+
+/* футер */
+.slide-footer {
+    position: fixed; bottom: 25px; right: 30px;
+    font-size: 1rem; color: var(--django-dark); font-weight: 500;
+    background: var(--django-white); padding: 10px 18px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--django-border);
+}
+
+/* типографика */
+.h1-title {
+    font-size: 3.5rem; font-weight: 800; color: var(--django-dark);
+    margin-bottom: 28px; text-align: center; line-height: 1.15;
+}
+
+.h1-title.accent { color: var(--django-gold); }
+
+.h2-subtitle {
+    font-size: 2rem; font-weight: 700; color: var(--django-dark);
+    margin-bottom: 32px; text-align: center;
+}
+
+.h3-section {
+    font-size: 1.65rem; font-weight: 700; color: var(--django-dark);
+    margin-bottom: 22px;
+}
+
+.text-lead {
+    font-size: 1.35rem; color: var(--django-text-light); margin-bottom: 28px;
+    line-height: 1.75; text-align: center; max-width: 900px;
+}
+
+.text-small { font-size: 1.1rem; color: #888; line-height: 1.6; }
+
+/* блоки */
+.info-block, .diagram-block, .contact-card {
+    background: var(--django-white);
+    border-radius: var(--border-radius);
+    margin: 35px auto; max-width: 1000px;
+    border: 1px solid var(--django-border);
+    transition: all 0.25s ease;
+    overflow: hidden;
+}
+
+.info-block:hover, .diagram-block:hover, .contact-card:hover {
+    border-color: rgba(255, 201, 59, 0.3);
+}
+
+.info-block { padding: 45px; }
+.diagram-block {
+    padding: 45px; font-family: 'SF Mono', monospace;
+    font-size: 1.25rem; text-align: center; line-height: 1.65;
+    color: var(--django-text-light); border-top: 3px solid var(--django-gold);
+}
+.contact-card { padding: 55px; text-align: center; }
+
+.info-block.accent {
+    border-left: 4px solid var(--django-gold);
+}
+
+/* сетка */
+.content-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 28px; margin: 45px 0; width: 100%;
+    padding: 35px; background: var(--django-white);
+    border-radius: var(--border-radius); border: 1px solid var(--django-border);
+}
+
+.grid-card {
+    background: var(--django-white);
+    border: 2px solid var(--django-border);
+    border-radius: 16px;
+    padding: 35px;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.23,1,0.32,1);
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.grid-card:hover {
+    border-color: var(--django-gold);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    background: var(--django-white);
+}
+
+.grid-card h3, .grid-card h4 {
+    font-size: 1.55rem; color: var(--django-dark); margin-bottom: 18px;
+    font-weight: 700;
+}
+.grid-card p { font-size: 1.15rem; color: var(--django-text-light); line-height: 1.65; }
+
+/* СПИСКИ */
+.feature-list {
+    list-style: none; padding: 0; margin: 28px auto; max-width: 900px;
+}
+
+.feature-list > div, .feature-list li {
+    font-size: 1.35rem; padding: 18px 0; color: var(--django-text-light);
+    line-height: 1.65; position: relative; padding-left: 45px;
+}
+
+.feature-list > div::before, .feature-list li::before {
+    content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    width: 12px; height: 12px; background: var(--django-gold);
+    border-radius: 50%;
+}
+
+/* прогресс бары */
+.progress-container { margin-top: 22px; }
+.progress-bar {
+    height: 7px; background: #f8f9fa;
+    border-radius: 6px; overflow: hidden;
+}
+.progress-fill {
+    height: 100%; background: var(--django-gold);
+    transition: width 0.6s ease;
+}
+
+/* лэйаут */
+.two-column, .three-column {
+    display: grid; gap: 35px; margin: 45px 0; width: 100%;
+    padding: 35px; background: var(--django-white);
+    border-radius: var(--border-radius); border: 1px solid var(--django-border);
+}
+.two-column { grid-template-columns: 1fr 1fr; }
+.three-column { grid-template-columns: repeat(3, 1fr); }
+
+/* контакты */
+.contact-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px; margin: 45px 0;
+}
+
+.contact-item {
+    display: flex; align-items: center; gap: 22px; padding: 28px;
+    border: 1px solid var(--django-border); border-radius: var(--border-radius);
+    transition: all 0.25s ease;
+    background: var(--django-white);
+}
+
+.contact-item:hover {
+    border-color: rgba(255, 201, 59, 0.4);
+}
+
+.project-meta {
+    display: flex; flex-direction: column; gap: 22px; text-align: left;
+    margin-top: -10px; padding: 28px; background: var(--django-white);
+    border-radius: var(--border-radius); border: 1px solid var(--django-border);
+}
+.meta-item {
+    display: flex; align-items: flex-start; gap: 18px; padding: 18px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+.meta-item:last-child { border-bottom: none; }
+.meta-label { font-weight: 700; color: var(--django-dark); font-size: 1.25rem; min-width: 130px; }
+.meta-value { font-size: 1.25rem; color: var(--django-text-light); font-weight: 500; }
+
+code {
+    background: rgba(246, 246, 247, 0.8); padding: 5px 10px; border-radius: 6px;
+    border: 1px solid rgba(229, 229, 229, 0.8);
+    font-family: 'SF Mono', monospace; color: var(--django-dark); font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.feature-icon {
+    width: 36px; height: 36px;
+    background: var(--django-gold);
+    color: var(--django-dark); border-radius: 8px; font-size: 1rem;
+    margin-right: 12px; transition: all 0.25s ease;
+}
+
+.feature-icon:hover { transform: scale(1.05); }
+
+
+.nav-home {
+    padding: 8px;
+    margin-right: 12px;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--border-radius);
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nav-home:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--django-gold);
+    color: var(--django-gold);
+    transform: scale(1.1);
+}
+
+.nav-home svg {
+    display: block;
+}
+

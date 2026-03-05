@@ -1,0 +1,93 @@
+@media (min-width: 768px) {
+  footer.mobile-footer {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #desktop-footer,
+  footer#desktop-footer,
+  body #desktop-footer {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    left: -9999px !important;
+  }
+
+  /* Скрываем все элементы внутри десктопного футера */
+  #desktop-footer * {
+    display: none !important;
+  }
+
+  footer.mobile-footer {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    background: #232323 !important;
+    color: #fff !important;
+    padding: 1rem 0.75rem 1rem !important;
+    text-align: center !important;
+    font-size: 0.9rem !important;
+  }
+
+  .mobile-footer-content {
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  /* Логотип + Название */
+  .mobile-footer-logo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.6rem !important;
+    margin-bottom: 0.6rem !important; /* ИЗМЕНЕНО: еще меньше */
+    font-weight: 700 !important;
+    font-size: 1.4rem !important;
+    color: #ffc93b !important;
+  }
+
+  .mobile-footer-logo svg {
+    width: 30px !important;
+    height: 30px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Контакты  */
+  .mobile-footer-contact {
+    margin-bottom: 0.4rem !important; /* ИЗМЕНЕНО: еще меньше */
+  }
+
+  .mobile-footer-contact:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .mobile-footer-contact a {
+    color: #fff !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.6rem !important;
+    font-size: 1.05rem !important;
+    transition: color 0.2s ease !important;
+    padding: 0.15rem 0 !important; /* ИЗМЕНЕНО: еще меньше */
+  }
+
+  .mobile-footer-contact a:hover,
+  .mobile-footer-contact a:active {
+    color: #ffc93b !important;
+  }
+
+  .mobile-footer-contact i {
+    font-size: 1.2rem !important;
+    color: #ffc93b !important;
+    flex-shrink: 0 !important;
+  }
+}

@@ -1,0 +1,175 @@
+{% extends "slides/base_slide.html" %}
+{% load static %}
+
+{% block content %}
+<div class="slide-container" style="text-align: center;">
+
+    <h1 class="h1-title" style="margin-bottom: 20px;">БАЗА ДАННЫХ</h1>
+
+    <div class="map-container" tabindex="0">
+        <img id="dbMap"
+             src="{% static 'slides/models.svg' %}"
+             alt="Схема базы данных"
+             class="db-svg"
+        >
+        <div class="key-hint">
+            +/-: зум | WASD/2-4-6-8: сдвиг | Колёсико: зум
+        </div>
+    </div>
+
+    <div class="text-lead" style="margin-top: 15px; color: #000000;">
+        1:N связи • Наследование моделей • Промежуточная таблица Favorite
+    </div>
+
+</div>
+
+<style>
+.map-container {
+    width: 80vw;
+    height: 95vh;
+    margin: 0 auto;
+    border: 2px solid var(--django-border);
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    position: relative;
+    outline: none;
+    max-width: 1200px;
+}
+
+.map-container:focus {
+    outline: none;
+}
+
+.map-container:active {
+    cursor: grabbing;
+}
+
+.db-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+    user-select: none;
+}
+
+.key-hint {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(35,35,35,0.9);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.text-lead {
+    font-size: 1.35rem;
+    color: #000000 !important;
+}
+</style>
+
+<script>
+let scale = 1;
+let posX = 0;
+let posY = 0;
+let isDragging = false;
+let startX = 0;
+let startY = 0;
+let moveInterval = null;
+const img = document.getElementById('dbMap');
+const container = document.querySelector('.map-container');
+const speed = 25;
+
+function updateTransform() {
+    img.style.transform = `scale(${scale}) translate(${posX}px, ${posY}px)`;
+}
+
+function zoomIn() {
+    scale = Math.min(scale * 1.25, 4);
+    updateTransform();
+}
+
+function zoomOut() {
+    scale = Math.max(scale / 1.25, 0.2);
+    updateTransform();
+}
+
+function startMove(direction) {
+    if (moveInterval) clearInterval(moveInterval);
+
+    moveInterval = setInterval(() => {
+        switch(direction) {
+            case 'up':    posY -= speed; break;
+            case 'down':  posY += speed; break;
+            case 'left':  posX += speed; break;
+            case 'right': posX -= speed; break;
+        }
+        updateTransform();
+    }, 30);
+}
+
+function stopMove() {
+    if (moveInterval) {
+        clearInterval(moveInterval);
+        moveInterval = null;
+    }
+}
+
+container.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    isDragging = true;
+    startX = e.clientX - posX;
+    startY = e.clientY - posY;
+    container.style.cursor = 'grabbing';
+});
+
+container.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    posX = e.clientX - startX;
+    posY = e.clientY - startY;
+    updateTransform();
+});
+
+container.addEventListener('mouseup', () => {
+    isDragging = false;
+    container.style.cursor = 'grab';
+});
+
+container.addEventListener('mouseleave', () => {
+    isDragging = false;
+    container.style.cursor = 'grab';
+});
+
+container.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (e.deltaY < 0) zoomIn();
+    else zoomOut();
+}, { passive: false });
+
+container.addEventListener('keydown', (e) => {
+    switch(e.key) {
+        case '+': case '=': zoomIn(); break;
+        case '-': zoomOut(); break;
+        case '2': case 'ArrowDown': case 's': case 'S': startMove('down'); break;
+        case '4': case 'ArrowLeft': case 'a': case 'A': startMove('left'); break;
+        case '6': case 'ArrowRight':case 'd': case 'D': startMove('right');break;
+        case '8': case 'ArrowUp': case 'w': case 'W': startMove('up'); break;
+        case '0':
+            scale = 1; posX = 0; posY = 0; updateTransform(); break;
+    }
+});
+
+container.addEventListener('keyup', stopMove);
+
+container.addEventListener('click', () => {
+    container.focus();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% load static %}
+<!-- Подключаем Swiper -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+<div class="home-slider-col">
+  <div class="swiper main-top-swiper">
+    <div class="swiper-wrapper">
+
+      <!-- Слайды -->
+      <div class="swiper-slide">
+        <div class="slide-image-wrapper">
+          <img src="{% static 'img/1.png' %}" alt="Баннер 1">
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <div class="slide-image-wrapper">
+          <img src="{% static 'img/2.png' %}" alt="Баннер 2">
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <div class="slide-image-wrapper">
+          <img src="{% static 'img/3.png' %}" alt="Баннер 3">
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <div class="slide-image-wrapper">
+          <img src="{% static 'img/4.png' %}" alt="Баннер 4">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Стрелки и пагинация -->
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+</div>
+
+<!-- Скрипт Swiper -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  new Swiper('.main-top-swiper', {
+    loop: true,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev'
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true
+    },
+    autoplay: {
+      delay: 3500,
+      disableOnInteraction: false
+    },
+    speed: 600
+  });
+});
+</script>

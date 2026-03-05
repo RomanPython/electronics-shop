@@ -1,0 +1,89 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/guarantee.css' %}">
+
+<div class="guarantee-container">
+  <h1 class="guarantee-title">Гарантия и возврат</h1>
+
+  <!-- Общая информация  -->
+  <div class="guarantee-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <i class="bi bi-shield-check"></i>
+      </div>
+      <h3 class="section-title">Гарантийные обязательства</h3>
+    </div>
+    <div class="section-content">
+      <p>Мы ценим ваш комфорт и уверенность в покупке. На всю технику действует официальная гарантия производителя. Магазин и сервисный центр всегда готовы помочь при возникновении любых проблем с товаром.</p>
+      <ul>
+        <li>На всё оборудование действует <strong>гарантия производителя</strong></li>
+        <li>Недостатки товара устраняются <strong>бесплатно</strong> согласно закону и условиям гарантии</li>
+        <li>Вы вправе вернуть товар с сохранённым товарным видом и полной комплектацией в течение <strong>14 дней</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="guarantee-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <i class="bi bi-arrow-counterclockwise"></i>
+      </div>
+      <h3 class="section-title">Как оформить возврат?</h3>
+    </div>
+    <div class="section-content">
+      <ol>
+        <li>Свяжитесь с нами по телефону или через раздел «Контакты»</li>
+        <li>Доставьте товар и документы в магазин или сервисный центр</li>
+        <li>Оформим возврат или обмен сразу на месте</li>
+      </ol>
+      <div class="info-note">
+        <i class="bi bi-exclamation-circle"></i> <strong>Для возврата необходимы:</strong> целостная упаковка, пломбы, все комплектующие. Следы эксплуатации не допускаются.
+      </div>
+    </div>
+  </div>
+
+  <!-- вопросы -->
+  <div class="guarantee-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <i class="bi bi-question-circle"></i>
+      </div>
+      <h3 class="section-title">Часто задаваемые вопросы</h3>
+    </div>
+    <div class="section-content">
+      <div class="highlight-box">
+        <h5><i class="bi bi-receipt"></i> Потеряли чек?</h5>
+        <p style="margin: 0; color: #666;">Не проблема! Найдём вашу покупку по имени или дате заказа.</p>
+      </div>
+
+      <div class="highlight-box">
+        <h5><i class="bi bi-truck"></i> Не можете приехать?</h5>
+        <p style="margin: 0; color: #666;">Оформим курьерскую доставку. При гарантийном случае стоимость компенсируется.</p>
+      </div>
+
+      <div class="highlight-box">
+        <h5><i class="bi bi-box-seam"></i> Аксессуары</h5>
+        <p style="margin: 0; color: #666;">Возврат и обмен в течение 14 дней при сохранении упаковки и без следов использования.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Контактная информация -->
+  <div class="guarantee-contact-footer-wrapper">
+  <div class="contact-footer">
+    <h4>Нужна консультация?</h4>
+    <p>Мы всегда на связи и готовы помочь</p>
+    <div>
+      <i class="bi bi-telephone"></i>
+      <a href="tel:+73837772277">+7 (383) 777-22-77</a>
+      <span class="divider">|</span>
+      <i class="bi bi-envelope"></i>
+      <a href="{% url 'shop:contacts' %}">Написать нам</a>
+    </div>
+  </div>
+  </div>
+</div>
+
+{% endblock %}

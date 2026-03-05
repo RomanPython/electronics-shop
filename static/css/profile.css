@@ -1,0 +1,177 @@
+.profile-container * {
+    transition: none !important;
+    transform: none !important;
+}
+
+.profile-container *:hover {
+    transition: none !important;
+    transform: none !important;
+}
+
+.profile-container {
+min-height: calc(100vh - 200px);
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 40px 20px;
+}
+
+.profile-card {
+max-width: 600px;
+width: 100%;
+border-radius: 20px;
+border: none;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.profile-card .card-body {
+padding: 40px;
+}
+
+.profile-title {
+font-size: 1.8rem;
+font-weight: 700;
+color: #232323;
+text-align: center;
+margin-bottom: 30px;
+}
+
+/* Общие стили полей */
+.profile-field {
+display: flex;
+flex-direction: column;
+align-items: center;
+margin-bottom: 20px;
+}
+
+.profile-label {
+display: block;
+width: 100%;
+max-width: 400px;
+text-align: center;
+margin-bottom: 8px;
+font-weight: 600;
+color: #232323;
+font-size: 0.95rem;
+}
+
+.profile-form input {
+width: 100%;
+max-width: 400px;
+border-radius: 12px;
+border: 2px solid #e5e5e5;
+padding: 12px 16px;
+font-size: 1rem;
+transition: all 0.2s ease;
+box-sizing: border-box;
+}
+
+.profile-form input:focus {
+border-color: #ffc93b;
+box-shadow: 0 0 0 0.2rem rgba(255, 201, 59, 0.15);
+outline: none;
+}
+
+.profile-save-btn {
+border-radius: 12px;
+padding: 14px 24px;
+font-size: 1.1rem;
+margin-top: 10px;
+transition: all 0.2s ease;
+}
+
+.profile-save-btn:hover {
+background: #ffb700;
+transform: translateY(-1px);
+box-shadow: 0 4px 16px rgba(255, 201, 59, 0.3);
+}
+
+.profile-buttons {
+margin-top: 20px;
+}
+
+.profile-btn {
+border-radius: 12px;
+padding: 12px 24px;
+font-weight: 600;
+transition: all 0.2s ease;
+flex: 1;
+}
+
+.profile-btn:hover {
+background: #f8f9fa;
+border-color: #ffc93b;
+color: #ffc93b;
+transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+.profile-container {
+  padding: 20px 16px;
+  align-items: flex-start;
+}
+
+.profile-card .card-body {
+  padding: 24px 20px;
+}
+
+.profile-title {
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+}
+
+.profile-field {
+  align-items: stretch;
+  margin-bottom: 20px;
+}
+
+.profile-label {
+  max-width: 100%;
+  text-align: left;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.profile-form input {
+  max-width: 100%;
+  font-size: 16px;
+  padding: 14px 16px;
+}
+
+.profile-save-btn {
+  font-size: 1.05rem;
+  padding: 14px 20px;
+  margin-top: 10px;
+}
+
+.profile-buttons {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-btn {
+  width: 100%;
+}
+}
+
+@media (max-width: 480px) {
+.profile-card .card-body {
+  padding: 20px 16px;
+}
+
+.profile-title {
+  font-size: 1.35rem;
+}
+
+.profile-label {
+  font-size: 0.9rem;
+}
+
+.profile-form input {
+  padding: 12px 14px;
+}
+
+.profile-save-btn {
+  font-size: 1rem;
+}
+}

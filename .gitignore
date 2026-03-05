@@ -1,0 +1,54 @@
+# Секреты
+.env
+
+# База данных
+*.sqlite3
+db.sqlite3
+
+# Медиа файлы (загружаемые картинки)
+media/
+
+# Статика после collectstatic
+staticfiles/
+static_root/
+
+# Python
+__pycache__/
+*.py[cod]
+*.py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+# Логи Django
+*.log
+
+# Файлы переводов
+*.pot
+*.mo
+
+# Тестирование и покрытие
+.pytest_cache/
+htmlcov/
+.coverage
+
+# mypy и типизация
+.mypy_cache/
+*.pyi
+
+# Django-specific
+*.sql
+*.dump

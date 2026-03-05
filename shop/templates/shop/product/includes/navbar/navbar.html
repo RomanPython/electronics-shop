@@ -1,0 +1,57 @@
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top p-0 flex-column bg-dark">
+
+  <!-- 1ая строка - Гамбургер + Логотип + Меню + Корзина -->
+  <div class="w-100 py-2 bg-dark">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between">
+
+      <!-- Левый блок: Гамбургер + Логотип + Десктопное меню -->
+      <div class="d-flex align-items-center flex-wrap">
+        <!-- Гамбургер-кнопка (только на мобильных) -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Меню">
+          <i class="bi bi-list"></i>
+        </button>
+
+        {% include "shop/product/includes/navbar/navbar_brand.html" %}
+        {% include "shop/product/includes/navbar/navbar_menu.html" %}
+      </div>
+
+      <!-- Правый блок: Корзина -->
+      <div class="d-flex align-items-center gap-2">
+        {% include "shop/product/includes/navbar/navbar_cart.html" %}
+      </div>
+    </div>
+  </div>
+
+<!--   2ая строка: Каталог + Поиск + Просмотр + Избранное + Авторизация-->
+  <div class="w-100 py-2 bg-dark">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap">
+
+      <!-- Каталог товаров (десктоп) -->
+      <div class="d-flex align-items-center" style="min-width:170px;">
+        <a class="fw-semibold me-3 text-white nav-link"
+           style="font-size:1.1rem; margin-left:70px;"
+           href="{% url 'shop:catalog' %}">КАТАЛОГ ТОВАРОВ</a>
+      </div>
+
+      <!-- Форма поиска -->
+      <form class="d-flex mx-2 flex-grow-1" role="search" method="get"
+            action="{% url 'shop:catalog' %}" style="max-width:650px;">
+        <input class="form-control me-2" style="border-radius:24px; border:2px solid #FFC93B;"
+               type="search" name="q" placeholder="Поиск..." value="{{ query|default:'' }}">
+        <button class="btn btn-warning px-4" type="submit" style="font-weight:600;">Найти</button>
+      </form>
+
+      <!-- Глаз — просмотренные товары (десктоп) -->
+      {% include "shop/product/includes/navbar/navbar_viewed_link.html" %}
+
+      <!-- Сердечко — избранное (десктоп) -->
+      {% include "shop/product/includes/navbar/navbar_favorites_link.html" %}
+
+      <!-- Авторизация (десктоп) -->
+      <div class="d-flex align-items-center flex-wrap">
+        {% include "shop/product/includes/navbar/navbar_auth.html" %}
+      </div>
+    </div>
+  </div>
+
+</nav>

@@ -1,0 +1,67 @@
+@media (max-width: 767px) {
+  .block-panel {
+    padding: 1rem 0.5rem !important;
+    margin-bottom: 1.5rem !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+  }
+
+  /* Заголовок секции */
+  .block-panel h2 {
+    font-size: 1.25rem !important;
+    margin-left: 0.5rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .mobile-products-scroll {
+    display: flex !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    gap: 0.75rem !important;
+    padding: 0.5rem 0.75rem 1rem 0.75rem !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    scroll-behavior: smooth !important;
+  }
+
+  /* Скрываем скроллбар */
+  .mobile-products-scroll::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* Обёртка для карточки */
+  .mobile-product-item {
+    flex: 0 0 calc(100vw - 3rem) !important;
+    max-width: calc(100vw - 3rem) !important;
+    min-width: calc(100vw - 3rem) !important;
+    scroll-snap-align: center !important;
+    scroll-snap-stop: always !important;
+  }
+
+  /* Карточка внутри обёртки */
+  .mobile-product-item .product-card {
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 12px !important;
+  }
+
+  .product-card .card-body {
+    padding: 0.75rem !important;
+  }
+
+  .product-title {
+    font-size: 0.92rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .product-card img {
+    max-height: 200px !important;
+    object-fit: contain !important;
+  }
+
+  .product-card .btn {
+    font-size: 0.88rem !important;
+    padding: 0.5rem 1rem !important;
+  }
+}

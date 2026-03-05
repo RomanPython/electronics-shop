@@ -1,0 +1,13 @@
+<li class="nav-item position-relative" style="list-style:none; margin-left:20px;">
+  <a href="{% url 'shop:viewed_list' %}"
+     class="nav-link px-2 position-relative"
+     style="color:#FFC93B;font-size:1.45rem;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="none" viewBox="0 0 16 16">
+      <path fill="#FFC93B" d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zm-8 4a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>
+    </svg>
+    {% if viewed_count %}
+      <span class="badge bg-warning text-dark position-absolute top-0 start-100 translate-middle"
+            style="font-size:12.5px;border-radius:12px;">{{ viewed_count }}</span>
+    {% endif %}
+  </a>
+</li>

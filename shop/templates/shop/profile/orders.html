@@ -1,0 +1,272 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/orders.css' %}">
+
+<div class="orders-container">
+  <div class="container">
+    <!-- Десктопная версия -->
+    <div class="orders-desktop row justify-content-center">
+      <div class="col-md-11">
+        <div class="row">
+          <!-- Левая колонка:  -->
+          <div class="col-md-5 col-lg-4">
+            <div class="card shadow-sm mb-3">
+              <div class="card-body pb-2">
+                <h4 class="orders-title">Мои заказы</h4>
+
+                {% if orders %}
+                <div class="table-responsive">
+                  <table class="table align-middle table-hover" id="orders-table">
+                    <thead class="table-light">
+                      <tr>
+                        <th>№</th>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                        <th>Сумма</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for order in orders %}
+                      <tr class="order-row{% if forloop.first %} active{% endif %}" data-order-id="{{ order.id }}">
+                        <td>#{{ order.id }}</td>
+                        <td>{{ order.created|date:"d.m.Y" }}</td>
+                        <td>
+                          {% if order.paid %}
+                            <span class="badge bg-success">Оплачен</span>
+                          {% else %}
+                            <span class="badge bg-warning text-dark">Ожидает</span>
+                          {% endif %}
+                        </td>
+                        <td>{{ order.get_total_cost|floatformat:0 }}&nbsp;₽</td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+                {% endif %}
+              </div>
+            </div>
+            <a href="{% url 'shop:profile' %}" class="btn btn-outline-secondary back-btn w-100">← Вернуться в профиль</a>
+          </div>
+
+          <!-- Правая колонка: -->
+          <div class="col-md-7 col-lg-8">
+            {% if orders %}
+              {% for order in orders %}
+                <div class="order-detail-view{% if not forloop.first %} d-none{% endif %}" id="order-detail-{{ order.id }}">
+                  <div class="order-detail-card card">
+                    <div class="card-body p-4">
+                      <h5 class="mb-3 fw-bold">Заказ #{{ order.id }}</h5>
+                      <p class="text-muted small mb-3">{{ order.created|date:"d.m.Y H:i" }}</p>
+
+                      <!-- Информация о доставке -->
+                      <div class="mb-3 pb-3 border-bottom">
+                        <div class="mb-2">
+                          <strong>Способ получения:</strong>
+                          {% if order.delivery_method == 'pickup' %}
+                            <span class="badge bg-warning text-dark">Самовывоз</span>
+                          {% else %}
+                            <span class="badge badge-delivery">Доставка</span>
+                          {% endif %}
+                        </div>
+
+                        {% if order.delivery_method == 'pickup' %}
+                        <div class="small text-muted">
+                          Адрес: <strong>ул. Ленина 1</strong><br>
+                          Режим: 10:00 - 21:00
+                        </div>
+                        {% else %}
+                        <div class="small text-muted">
+                          <strong>Адрес:</strong><br>
+                          {{ order.address }}
+                          {% if order.city %}, {{ order.city }}{% endif %}
+                          {% if order.postal_code %}, {{ order.postal_code }}{% endif %}
+                        </div>
+                        {% endif %}
+
+                        {% if order.comment %}
+                        <div class="small text-muted mt-2">
+                          <strong>Комментарий:</strong> {{ order.comment }}
+                        </div>
+                        {% endif %}
+                      </div>
+
+                      <!-- Список товаров -->
+                      <h6 class="mb-3">Товары:</h6>
+                      <ul class="list-unstyled">
+                        {% for item in order.items.all %}
+                        <li class="mb-3 d-flex align-items-center">
+                          {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" width="56" height="56"
+                                 class="rounded border me-3" style="object-fit:contain;">
+                          {% endif %}
+                          <div class="flex-grow-1">
+                            <div class="fw-500">{{ item.product.name }}</div>
+                            <div class="text-secondary small">{{ item.quantity }} шт × {{ item.price|floatformat:2 }} ₽</div>
+                          </div>
+                        </li>
+                        {% endfor %}
+                      </ul>
+
+                      <div class="mt-3 pt-3 border-top">
+                        <span class="fs-5 fw-bold">Итого: {{ order.get_total_cost|floatformat:2 }} ₽</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Мобильная версия - карточки -->
+    <div class="orders-mobile">
+      <h4 class="orders-title">Мои заказы</h4>
+
+      {% if orders %}
+        {% for order in orders %}
+        <div class="order-card-mobile" data-order-id="{{ order.id }}">
+          <div class="order-card-header">
+            <span class="order-number">Заказ #{{ order.id }}</span>
+            {% if order.paid %}
+              <span class="badge bg-success order-status-badge">Оплачен</span>
+            {% else %}
+              <span class="badge bg-warning text-dark order-status-badge">Ожидает оплаты</span>
+            {% endif %}
+          </div>
+
+          <div class="order-card-info">
+            <div><i class="bi bi-calendar3"></i> {{ order.created|date:"d.m.Y H:i" }}</div>
+            <div>
+              <i class="bi bi-{% if order.delivery_method == 'pickup' %}shop{% else %}truck{% endif %}"></i>
+              {% if order.delivery_method == 'pickup' %}Самовывоз{% else %}Доставка{% endif %}
+            </div>
+          </div>
+
+          <div class="order-card-footer">
+            <span class="order-total">{{ order.get_total_cost|floatformat:2 }} ₽</span>
+            <span class="order-arrow">→</span>
+          </div>
+        </div>
+
+        <!-- Детальный просмотр для моб. -->
+        <div class="order-detail-mobile" id="order-detail-mobile-{{ order.id }}">
+          <div class="order-detail-header-mobile">
+            <button class="back-btn-mobile close-order-detail">
+              <i class="bi bi-arrow-left"></i>
+            </button>
+            <h5 class="order-detail-title-mobile">Заказ #{{ order.id }}</h5>
+          </div>
+
+          <div class="order-detail-content-mobile">
+            <p class="text-muted small mb-3">{{ order.created|date:"d.m.Y H:i" }}</p>
+
+            <div class="mb-3">
+              {% if order.paid %}
+                <span class="badge bg-success">Оплачен</span>
+              {% else %}
+                <span class="badge bg-warning text-dark">Ожидает оплаты</span>
+              {% endif %}
+            </div>
+
+            <!-- Информация о доставке -->
+            <div class="mb-4 pb-3 border-bottom">
+              <h6 class="fw-bold mb-2">Способ получения</h6>
+              {% if order.delivery_method == 'pickup' %}
+                <div class="badge bg-warning text-dark mb-2">Самовывоз из магазина</div>
+                <div class="small text-muted">
+                  Адрес магазина: <strong>ул. Ленина 1</strong><br>
+                  Режим работы: 10:00 - 21:00
+                </div>
+              {% else %}
+                <div class="badge badge-delivery mb-2">Доставка курьером</div>
+                <div class="small text-muted">
+                  <strong>Адрес доставки:</strong><br>
+                  {{ order.address }}
+                  {% if order.city %}, {{ order.city }}{% endif %}
+                  {% if order.postal_code %}, {{ order.postal_code }}{% endif %}
+                </div>
+              {% endif %}
+
+              {% if order.comment %}
+              <div class="small text-muted mt-2">
+                <strong>Комментарий:</strong> {{ order.comment }}
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- Список товаров -->
+            <h6 class="fw-bold mb-3">Товары</h6>
+            <ul class="list-unstyled">
+              {% for item in order.items.all %}
+              <li class="mb-3 d-flex align-items-start">
+                {% if item.product.image %}
+                  <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" width="64" height="64"
+                       class="rounded border me-3" style="object-fit:contain;">
+                {% endif %}
+                <div class="flex-grow-1">
+                  <div class="fw-500 mb-1">{{ item.product.name }}</div>
+                  <div class="text-secondary small">{{ item.quantity }} шт × {{ item.price|floatformat:2 }} ₽</div>
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+
+            <div class="mt-4 pt-3 border-top">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Итого:</span>
+                <span class="fs-5 fw-bold text-warning">{{ order.get_total_cost|floatformat:2 }} ₽</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      {% endif %}
+
+      <a href="{% url 'shop:profile' %}" class="btn btn-outline-secondary back-btn w-100">← Вернуться в профиль</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Десктопная версия - переключение между заказами
+  document.querySelectorAll('.order-row').forEach(function(row) {
+    row.addEventListener('click', function() {
+      document.querySelectorAll('.order-row').forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+      var id = row.getAttribute('data-order-id');
+      document.querySelectorAll('.order-detail-view').forEach(dv => dv.classList.add('d-none'));
+      var el = document.getElementById('order-detail-' + id);
+      if (el) el.classList.remove('d-none');
+    });
+  });
+
+  // Мобильная версия - открытие деталей заказа
+  document.querySelectorAll('.order-card-mobile').forEach(function(card) {
+    card.addEventListener('click', function() {
+      var orderId = card.getAttribute('data-order-id');
+      var detailView = document.getElementById('order-detail-mobile-' + orderId);
+      if (detailView) {
+        detailView.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  });
+
+  // Закрытие детального просмотра на мобильном
+  document.querySelectorAll('.close-order-detail').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var detailView = this.closest('.order-detail-mobile');
+      if (detailView) {
+        detailView.classList.remove('show');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+</script>
+{% endblock %}

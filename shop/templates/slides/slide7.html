@@ -1,0 +1,202 @@
+{% extends "slides/base_slide.html" %}
+
+{% block content %}
+<div class="slide-container">
+
+    <h1 class="h1-title">ПЛАН РАЗВИТИЯ ПРОЕКТА</h1>
+
+    <div class="content-grid" style="max-width: 900px; margin: 25px auto;">
+
+        <div class="grid-card">
+            <h4 class="h4-subtitle">1. SMS-регистрация</h4>
+            <div class="text-small">
+                <p><strong>Зачем:</strong> Упростить вход и защитить от ботов</p>
+                <div class="benefits-list">
+                    ✅ 90% пользователей вводят телефон<br>
+                    ✅ Отсеиваются фейковые аккаунты<br>
+                    ✅ Вход без пароля за 5 секунд
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-card">
+            <h4 class="h4-subtitle">2. Переход на PostgreSQL</h4>
+            <div class="text-small">
+                <p><strong>Зачем:</strong> SQLite не справляется с тысячами пользователей</p>
+                <div class="benefits-list">
+                    ✅ Работает при высокой нагрузке<br>
+                    ✅ Надёжность платежей и заказов<br>
+                    ✅ Автоматическое резервирование
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-card">
+            <h4 class="h4-subtitle">3. Оптимизация запросов</h4>
+            <div class="text-small">
+                <p><strong>Зачем:</strong> Сейчас страницы делают до 20 запросов к БД</p>
+                <div class="benefits-list">
+                    ✅ Фильтрация товаров — мгновенно<br>
+                    ✅ Ускорение загрузки на 70%<br>
+                    ✅ Меньше нагрузки на сервер
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-card">
+            <h4 class="h4-subtitle">4. Покрытие тестами</h4>
+            <div class="text-small">
+                <p><strong>Зачем:</strong> Новый код не должен ломать старый</p>
+                <div class="benefits-list">
+                    ✅ Тесты корзины и заказов<br>
+                    ✅ Проверка авторизации и фильтров<br>
+                    ✅ Автоматический запуск при обновлении
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-card">
+            <h4 class="h4-subtitle">5. Redis для кэширования</h4>
+            <div class="text-small">
+                <p><strong>Зачем:</strong> Снизить нагрузку на БД и ускорить сайт</p>
+                <div class="benefits-list">
+                    ✅ Каталог загружается в 10 раз быстрее<br>
+                    ✅ Популярные товары всегда в памяти<br>
+                    ✅ Корзина работает без запросов к БД
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-card">
+            <h4 class="h4-subtitle">6. Celery для фоновых задач</h4>
+            <div class="text-small">
+                <p><strong>Зачем:</strong> Тяжёлые операции не тормозят сайт</p>
+                <div class="benefits-list">
+                    ✅ SMS и письма уходят в фоне<br>
+                    ✅ Напоминания о брошенной корзине<br>
+                    ✅ Генерация PDF не блокирует пользователя
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-card">
+            <h4 class="h4-subtitle">7. Docker-контейнеризация</h4>
+            <div class="text-small">
+                <p><strong>Зачем:</strong> Чтобы работало одинаково на всех серверах</p>
+                <div class="benefits-list">
+                    ✅ Одна команда для запуска<br>
+                    ✅ Локальная версия = продакшну<br>
+                    ✅ Лёгкое масштабирование
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="tech-block" style="margin: 25px auto;">
+        <div class="text-lead" style="color: #000000; text-align: center;">
+            <span style="font-size: 2rem; display: block; margin-bottom: 10px;">🚀</span>
+            <strong>Результат:</strong> После внедрения этих 7 этапов проект готов<br>
+            к <strong>10 000+ посетителей в день</strong> с отличной скоростью работы
+        </div>
+    </div>
+
+</div>
+
+<style>
+.tech-block {
+    width: 900px;
+    max-width: 90vw;
+    margin: 0 auto;
+    padding: 35px;
+    background: var(--django-white);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--django-border);
+    color: #000000;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 30px;
+    background: var(--django-white);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--django-border);
+}
+
+.text-small {
+    font-size: 0.95rem;
+    color: #333333 !important;
+    line-height: 1.5;
+}
+
+.text-small p {
+    margin: 0 0 10px 0;
+    font-weight: 500;
+    color: #232323;
+}
+
+.benefits-list {
+    background: rgba(255,201,59,0.08);
+    padding: 12px;
+    border-radius: 10px;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.text-lead {
+    font-size: 1.3rem;
+    color: #000000 !important;
+    line-height: 1.6;
+}
+
+.grid-card {
+    background: var(--django-white);
+    border: 2px solid #eaeaea;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: left;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-card:hover {
+    border-color: var(--django-gold);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255,201,59,0.15);
+}
+
+.grid-card h4 {
+    color: var(--django-dark);
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--django-gold);
+    font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+    .content-grid {
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .grid-card {
+        padding: 18px;
+    }
+
+    .benefits-list {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+
+    .text-small p {
+        font-size: 0.9rem;
+    }
+}
+</style>
+{% endblock %}

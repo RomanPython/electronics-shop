@@ -1,0 +1,208 @@
+{% extends "blog/base.html" %}
+{% block content %}
+
+
+<div class="post-list-wrapper">
+  <!-- Mobile Category Tab -->
+  <div class="mobile-category-tab">
+    <button class="category-toggle-btn" id="categoryToggle">
+      <span id="currentCategoryName">
+        {% if category %}{{ category.name }}{% else %}Все статьи{% endif %}
+      </span>
+      <span class="arrow">▼</span>
+    </button>
+  </div>
+
+  <!-- Category Dropdown Modal (Mobile) -->
+  <div class="category-dropdown" id="categoryDropdown">
+    <div class="category-dropdown-content">
+      <div class="category-dropdown-header">
+        <h3>Выберите тему</h3>
+        <button class="category-close-btn" id="categoryClose">&times;</button>
+      </div>
+      <a href="{% url 'blog:post_list' %}" class="category-item {% if not category %}active{% endif %}">
+        Все статьи
+      </a>
+      {% for cat in categories %}
+        <a href="{% url 'blog:post_list_by_category' cat.slug %}"
+           class="category-item {% if category and category.slug == cat.slug %}active{% endif %}">
+          {{ cat.name }}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Desktop Layout -->
+  <div class="desktop-layout">
+    <!-- Desktop Sidebar (всегда видим) -->
+    <aside id="sidebar-categories">
+      <div class="sidebar-title">Темы</div>
+      <a href="{% url 'blog:post_list' %}" class="{% if not category %}active{% endif %}">
+        Все статьи
+      </a>
+      {% for cat in categories %}
+        <a href="{% url 'blog:post_list_by_category' cat.slug %}"
+           class="{% if category and category.slug == cat.slug %}active{% endif %}">
+          {{ cat.name }}
+        </a>
+      {% endfor %}
+    </aside>
+
+    <!-- Posts Content -->
+    <div class="posts-content">
+      <!-- Sort Section -->
+      <div class="sort-section">
+        <span>Сортировать:</span>
+        <a href="?sort=popular{% if category %}&category={{ category.slug }}{% endif %}"
+           class="sort-link {% if current_sort == 'popular' %}active{% endif %}">
+          Популярное
+        </a>
+        <a href="?sort=new{% if category %}&category={{ category.slug }}{% endif %}"
+           class="sort-link {% if current_sort == 'new' %}active{% endif %}">
+          Свежее
+        </a>
+      </div>
+
+      <!-- Posts -->
+      {% for post in posts %}
+        <div class="card mb-5 mx-auto position-relative"
+             style="background:#fff; border-radius:18px; box-shadow:0 2px 8px rgba(0,0,0,0.03); border:none; max-width:880px;">
+          <div class="card-body px-5 py-4 text-center position-relative">
+            <a href="{% url 'blog:post_detail' post.pk %}" class="card-post-title-link" style="text-decoration: none; color: inherit;">
+              <h2 class="fw-bold mb-4" style="font-size:2.0rem;">{{ post.title }}</h2>
+            </a>
+            {% if post.image %}
+            <a href="{% url 'blog:post_detail' post.pk %}" class="card-post-image-link">
+              <img src="{{ post.image.url }}" alt="{{ post.title }}"
+                   class="img-fluid rounded-4 mx-auto d-block"
+                   style="width:100%;max-width:100%;object-fit:cover;">
+            </a>
+            {% endif %}
+            <div class="card-meta-bottom mt-4" style="display: flex; justify-content: center; align-items: center; gap: 20px;">
+              <a href="{% url 'blog:post_detail' post.pk %}#comments"
+                 style="color:#232323; text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-weight: 500;">
+                <i class="bi bi-chat-left"></i> {{ post.cached_comments_count }}
+              </a>
+              {% if user.is_authenticated %}
+                <button
+                  type="button"
+                  class="heart-btn {% if post.user_has_liked %}heart-filled{% endif %}"
+                  data-post-id="{{ post.pk }}"
+                  data-liked="{{ post.user_has_liked|yesno:'true,false' }}">
+                  <i class="bi {% if post.user_has_liked %}bi-heart-fill{% else %}bi-heart{% endif %}" style="color: {% if post.user_has_liked %}#ff4757{% else %}#232323{% endif %};"></i>
+                  <span class="likes-count">{{ post.cached_likes_count }}</span>
+                </button>
+              {% else %}
+                <span class="text-muted" title="Войдите на сайт, чтобы ставить лайки" style="display: inline-flex; align-items: center; gap: 6px;">
+                  <i class="bi bi-heart"></i> {{ post.cached_likes_count }}
+                </span>
+              {% endif %}
+              <span style="color:#232323; display:inline-flex; align-items:center; gap:6px; font-weight: 500;">
+                <i class="bi bi-eye"></i> {{ post.views }}
+              </span>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="alert alert-light text-center py-5 mb-4 rounded-3">Нет статей в этой категории.</div>
+      {% endfor %}
+
+      <!-- Pagination -->
+      {% if posts.has_other_pages %}
+      <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+          {% if posts.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ posts.previous_page_number }}{% if current_sort %}&sort={{ current_sort }}{% endif %}">Назад</a></li>
+          {% endif %}
+          {% for num in posts.paginator.page_range %}
+            <li class="page-item {% if posts.number == num %}active{% endif %}">
+              <a class="page-link" href="?page={{ num }}{% if current_sort %}&sort={{ current_sort }}{% endif %}">{{ num }}</a>
+            </li>
+          {% endfor %}
+          {% if posts.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ posts.next_page_number }}{% if current_sort %}&sort={{ current_sort }}{% endif %}">Вперёд</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // Mobile Category Toggle
+  const categoryToggle = document.getElementById('categoryToggle');
+  const categoryDropdown = document.getElementById('categoryDropdown');
+  const categoryClose = document.getElementById('categoryClose');
+
+  if (categoryToggle && categoryDropdown && categoryClose) {
+    categoryToggle.addEventListener('click', function() {
+      categoryDropdown.classList.add('show');
+      categoryToggle.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+
+    categoryClose.addEventListener('click', function() {
+      categoryDropdown.classList.remove('show');
+      categoryToggle.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    categoryDropdown.addEventListener('click', function(e) {
+      if (e.target === categoryDropdown) {
+        categoryDropdown.classList.remove('show');
+        categoryToggle.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  }
+
+  // Like functionality
+  {% if user.is_authenticated %}
+  document.querySelectorAll('.heart-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(event) {
+      event.preventDefault();
+
+      const postId = btn.getAttribute('data-post-id');
+      btn.disabled = true;
+
+      fetch('/blog/post/' + postId + '/like-toggle/', {
+        method: 'POST',
+        headers: {
+          'X-CSRFToken': '{{ csrf_token }}',
+          'Accept': 'application/json'
+        },
+        credentials: 'same-origin'
+      })
+      .then(function(response) {
+        if (!response.ok) throw new Error('Network error');
+        return response.json();
+      })
+      .then(function(data) {
+        if (data.liked) {
+          btn.classList.add('heart-filled');
+        } else {
+          btn.classList.remove('heart-filled');
+        }
+
+        const icon = btn.querySelector('i');
+        icon.className = data.liked ? 'bi bi-heart-fill' : 'bi bi-heart';
+        icon.style.color = data.liked ? '#ff4757' : '#232323';
+
+        btn.querySelector('.likes-count').textContent = data.likes_count;
+        btn.setAttribute('data-liked', data.liked ? 'true' : 'false');
+        btn.disabled = false;
+      })
+      .catch(function(error) {
+        console.error('Error:', error);
+        btn.disabled = false;
+      });
+    });
+  });
+  {% endif %}
+})();
+</script>
+{% endblock %}

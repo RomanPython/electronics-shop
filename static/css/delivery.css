@@ -1,0 +1,244 @@
+
+.delivery-container {
+padding: 40px 20px;
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.delivery-title {
+font-size: 2rem;
+font-weight: 700;
+color: #232323;
+margin-bottom: 30px;
+text-align: center;
+}
+
+.delivery-section {
+background: #fff;
+border-radius: 20px;
+padding: 32px;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+margin-bottom: 24px;
+}
+
+.section-header {
+display: flex;
+align-items: center;
+gap: 16px;
+margin-bottom: 20px;
+}
+
+.section-icon {
+width: 48px;
+height: 48px;
+min-width: 48px;
+background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%);
+border: 2px solid #ffc93b;
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.3rem;
+color: #ffc93b;
+}
+
+.section-title {
+font-size: 1.4rem;
+font-weight: 700;
+color: #232323;
+margin: 0;
+}
+
+.section-content p {
+font-size: 1rem;
+line-height: 1.7;
+color: #333;
+margin-bottom: 16px;
+}
+
+.section-content ul,
+.section-content ol {
+padding-left: 24px;
+margin-bottom: 16px;
+}
+
+.section-content li {
+font-size: 1rem;
+line-height: 1.7;
+color: #333;
+margin-bottom: 10px;
+}
+
+.info-note {
+background: #f8f9fa;
+border-left: 4px solid #ffc93b;
+padding: 16px 20px;
+border-radius: 8px;
+font-size: 0.95rem;
+color: #666;
+margin-top: 16px;
+}
+
+.highlight-box {
+background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%);
+border: 2px solid #ffc93b;
+border-radius: 16px;
+padding: 24px;
+margin-top: 20px;
+}
+
+.highlight-box h5 {
+font-size: 1.1rem;
+font-weight: 700;
+color: #232323;
+margin-bottom: 12px;
+}
+
+.highlight-box ul {
+margin-bottom: 0;
+}
+
+.delivery-contact-footer {
+background: linear-gradient(135deg, #232323 0%, #3a3a3a 100%);
+border-radius: 20px;
+padding: 32px;
+color: #fff;
+text-align: center;
+margin-top: 30px;
+}
+
+.delivery-contact-footer h4 {
+font-size: 1.3rem;
+font-weight: 700;
+margin-bottom: 16px;
+color: #ffc93b;
+}
+
+.delivery-contact-footer p {
+font-size: 1rem;
+margin-bottom: 20px;
+color: #e0e0e0;
+}
+
+.delivery-contact-footer i {
+color: #ffc93b !important;
+margin-right: 6px;
+}
+
+.delivery-contact-footer a {
+color: #ffc93b !important;
+text-decoration: none;
+font-weight: 600;
+font-size: 1.1rem;
+transition: all 0.2s ease;
+}
+
+.delivery-contact-footer a:hover {
+color: #ffb700 !important;
+text-decoration: underline;
+}
+
+.delivery-contact-footer .divider {
+color: #666 !important;
+margin: 0 12px;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+.delivery-container {
+  padding: 20px 16px;
+}
+
+.delivery-title {
+  font-size: 1.6rem;
+  margin-bottom: 24px;
+}
+
+.delivery-section {
+  padding: 24px 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+
+.section-header {
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  font-size: 1.1rem;
+}
+
+.section-title {
+  font-size: 1.2rem;
+}
+
+.section-content p,
+.section-content li {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.section-content ul,
+.section-content ol {
+  padding-left: 20px;
+}
+
+.info-note {
+  padding: 14px 16px;
+  font-size: 0.9rem;
+}
+
+.highlight-box {
+  padding: 20px 16px;
+  border-radius: 12px;
+}
+
+.highlight-box h5 {
+  font-size: 1rem;
+}
+
+.delivery-contact-footer {
+  padding: 24px 20px;
+  border-radius: 16px;
+}
+
+.delivery-contact-footer h4 {
+  font-size: 1.2rem;
+}
+
+.delivery-contact-footer p {
+  font-size: 0.95rem;
+}
+
+.delivery-contact-footer a {
+  font-size: 1rem;
+}
+
+.delivery-contact-footer .divider {
+  display: block;
+  margin: 8px 0;
+  opacity: 0;
+}
+}
+
+@media (max-width: 480px) {
+.delivery-container {
+  padding: 16px 12px;
+}
+
+.delivery-title {
+  font-size: 1.4rem;
+}
+
+.delivery-section {
+  padding: 20px 16px;
+}
+
+.section-title {
+  font-size: 1.1rem;
+}
+}

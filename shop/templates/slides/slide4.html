@@ -1,0 +1,35 @@
+{% extends "slides/base_slide.html" %}
+
+{% block content %}
+<div class="slide-container">
+    <div class="tech-block" style="
+                padding: 40px;
+                border: 1px solid var(--django-dark);
+                border-radius: 8px;
+                background: var(--django-white);
+                box-shadow: 0 4px 12px rgba(35,35,35,0.08);
+                height: 75vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+    "
+    onclick="window.location.href='{% url 'shop:home' %}'">
+
+        <h1 class="h1-title" style="text-align: center;">
+            ИНТЕРФЕЙС
+        </h1>
+    </div>
+</div>
+
+<style>
+.tech-block {
+    width: 900px;
+    max-width: 90vw;
+    margin: 0 auto;
+    background: var(--django-white);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--django-border);
+}
+</style>
+{% endblock %}

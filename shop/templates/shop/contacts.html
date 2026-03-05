@@ -1,0 +1,66 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/contacts.css' %}">
+
+<div class="contacts-container">
+  <h1 class="contacts-title">Контакты</h1>
+
+  <div class="contacts-card">
+    <!-- Адрес -->
+    <div class="contact-item">
+      <div class="contact-icon">
+        <i class="bi bi-geo-alt-fill"></i>
+      </div>
+      <div class="contact-content">
+        <div class="contact-label">Адрес магазина</div>
+        <div class="contact-value">г. Новосибирск, ул. Ленина, д. 1</div>
+        <div class="contact-note">Режим работы: ежедневно с 10:00 до 21:00</div>
+      </div>
+    </div>
+
+    <!-- Телефон -->
+    <div class="contact-item">
+      <div class="contact-icon">
+        <i class="bi bi-telephone-fill"></i>
+      </div>
+      <div class="contact-content">
+        <div class="contact-label">Телефон</div>
+        <div class="contact-value">
+          <a href="tel:+73837772277">+7 (383) 777-22-77</a>
+        </div>
+        <div class="contact-note">Звонки принимаются ежедневно с 10:00 до 21:00</div>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="contact-item">
+      <div class="contact-icon">
+        <i class="bi bi-envelope-fill"></i>
+      </div>
+      <div class="contact-content">
+        <div class="contact-label">Электронная почта</div>
+        <div class="contact-value">
+          <a href="mailto:info@smartsib.ru">info@smartsib.ru</a>
+        </div>
+        <div class="contact-note">Ответим в течение 24 часов</div>
+      </div>
+    </div>
+
+    <!-- Мессенджеры -->
+    <div class="contact-item">
+      <div class="contact-icon">
+        <i class="bi bi-chat-dots-fill"></i>
+      </div>
+      <div class="contact-content">
+        <div class="contact-label">Мессенджеры</div>
+        <div class="contact-value">Telegram, WhatsApp, VK</div>
+        <div class="contact-note">Быстрая связь в любое удобное время</div>
+      </div>
+    </div>
+  </div>
+ </div>
+
+
+{% endblock %}

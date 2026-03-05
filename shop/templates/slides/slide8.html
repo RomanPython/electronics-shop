@@ -1,0 +1,62 @@
+{% extends "slides/base_slide.html" %}
+
+{% block content %}
+<div class="slide-container">
+    <h1 class="h1-title">Спасибо за внимание!</h1>
+
+    <div class="contact-card">
+        <h2 class="h2-subtitle">Вопросы?</h2>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <div style="background: rgba(255,201,59,0.1); padding: 25px; border-radius: 16px; border: 2px dashed var(--django-gold);">
+                <span style="font-size: 2.5rem; display: block; margin-bottom: 10px;">🌐</span>
+                <div style="font-size: 1.2rem; color: #333; margin-bottom: 10px;">Проект доступен по ссылке:</div>
+                <a href="https://smartsib.pythonanywhere.com" target="_blank" style="font-size: 1.8rem; font-weight: 700; color: var(--django-dark); text-decoration: none; border-bottom: 3px solid var(--django-gold); padding-bottom: 5px;">
+                    smartsib.pythonanywhere.com
+                </a>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%); padding: 30px; border-radius: 16px; margin-top: 30px;">
+            <div style="font-size: 1.3rem; color: #232323; line-height: 1.7; text-align: center;">
+                Готов обсудить детали реализации,<br>
+                архитектурные решения и дальнейшее развитие проекта
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.contact-card {
+    background: var(--django-white);
+    border-radius: var(--border-radius);
+    margin: 35px auto;
+    max-width: 800px;
+    border: 1px solid var(--django-border);
+    padding: 45px;
+    text-align: center;
+}
+
+.h2-subtitle {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--django-dark);
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .contact-card {
+        padding: 30px 20px;
+    }
+
+    .h2-subtitle {
+        font-size: 1.6rem;
+    }
+
+    a[href*="pythonanywhere"] {
+        font-size: 1.4rem !important;
+        word-break: break-word;
+    }
+}
+</style>
+{% endblock %}

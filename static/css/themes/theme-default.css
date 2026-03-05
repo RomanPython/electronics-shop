@@ -1,0 +1,10 @@
+:root {
+  --color-primary: #ffc107;
+  --color-primary-hover: #e0ac08;
+  --color-bg-main: #fff;
+  --color-bg-dark: #212529;
+  --color-text-main: #212529;
+  --color-text-light: #fff;
+  --color-accent-success: #198754;
+  --color-accent-danger: #dc3545;
+}

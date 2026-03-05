@@ -1,0 +1,168 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="row" style="gap:0;">
+    {% if filters_type %}
+    <div class="col-lg-3 col-md-4 mb-4">
+        <div class="main-section block-panel p-3 pt-4" style="background:#fff; border-radius:12px; min-height:300px;">
+            {% include "shop/product/includes/filters_panel.html" %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="{% if filters_type %}col-lg-9 col-md-8{% else %}col-12{% endif %}">
+        <div class="main-section block-panel p-3 pt-4" style="background:#fff; border-radius:12px;">
+        {% if category or query %}
+            {% if category %}
+                <h3 class="mb-4 fw-bold">{{ category.name }}</h3>
+            {% elif query %}
+                <h3 class="mb-4 fw-bold">Результаты поиска для «{{ query }}»</h3>
+            {% endif %}
+
+            <div class="d-flex justify-content-between align-items-center mb-3" style="margin-top:18px; gap:14px;">
+                <form method="get" class="d-flex flex-row align-items-center gap-2 flex-nowrap" style="margin-bottom:0;">
+                    <span style="font-weight:700; letter-spacing:.2px; margin-right:6px;">Цена</span>
+                    <input type="number" name="price_min" class="form-control form-control-sm" style="width:80px;" placeholder="От" min="0" value="{{ price_min }}">
+                    <input type="number" name="price_max" class="form-control form-control-sm" style="width:80px;" placeholder="До" min="0" value="{{ price_max }}">
+                    <button type="submit" class="btn btn-outline-dark btn-sm ms-2 px-3 fw-bold" style="height:33px;">OK</button>
+
+                    {# сохраняем остальные GET параметры #}
+                    {% for name, values in request.GET.lists %}
+                        {% if name != "price_min" and name != "price_max" and name != "page" %}
+                            {% for v in values %}
+                                <input type="hidden" name="{{ name }}" value="{{ v }}">
+                            {% endfor %}
+                        {% endif %}
+                    {% endfor %}
+                </form>
+
+                <div>
+                    {% include "shop/product/includes/sort_panel.html" %}
+                </div>
+            </div>
+
+            {% if products %}
+                {% include "shop/product/includes/product_grid.html" %}
+
+                {% if products.has_other_pages %}
+                <nav class="mt-4 pb-4">
+                    <ul class="pagination justify-content-center">
+                        {% if products.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ products.previous_page_number }}{% for name,values in request.GET.lists %}{% if name != 'page' %}{% for v in values %}&{{ name }}={{ v }}{% endfor %}{% endif %}{% endfor %}" aria-label="Предыдущая">&laquo;</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+                        {% endif %}
+
+                        {% for i in products.paginator.page_range %}
+                            {% if products.number == i %}
+                                <li class="page-item active"><span class="page-link">{{ i }}</span></li>
+                            {% else %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ i }}{% for name,values in request.GET.lists %}{% if name != 'page' %}{% for v in values %}&{{ name }}={{ v }}{% endfor %}{% endif %}{% endfor %}">
+                                        {{ i }}
+                                    </a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if products.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ products.next_page_number }}{% for name,values in request.GET.lists %}{% if name != 'page' %}{% for v in values %}&{{ name }}={{ v }}{% endfor %}{% endif %}{% endfor %}" aria-label="Следующая">&raquo;</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                {% endif %}
+            {% else %}
+                <div class="text-muted text-center p-5 mt-4 fs-5 rounded-4">Товаров не найдено.</div>
+            {% endif %}
+        {% else %}
+            <h3 class="mb-4 fw-bold">Категории товаров</h3>
+            <div class="category-grid d-flex flex-wrap justify-content-center gap-4 py-3">
+                {% for cat in categories %}
+                    {% if cat.name == "Смартфоны" %}
+                        <a href="{{ cat.get_absolute_url }}" class="category-card text-center text-dark text-decoration-none p-3 shadow-sm rounded-4">
+                            <img src="{{ cat.image.url }}" alt="{{ cat.name }}" class="category-img mb-2">
+                            <div class="fw-semibold mt-2 category-title">{{ cat.name }}</div>
+                        </a>
+                    {% endif %}
+                {% endfor %}
+                {% for cat in categories %}
+                    {% if cat.name == "Умные часы" %}
+                        <a href="{{ cat.get_absolute_url }}" class="category-card text-center text-dark text-decoration-none p-3 shadow-sm rounded-4">
+                            <img src="{{ cat.image.url }}" alt="{{ cat.name }}" class="category-img mb-2">
+                            <div class="fw-semibold mt-2 category-title">{{ cat.name }}</div>
+                        </a>
+                    {% endif %}
+                {% endfor %}
+                {% for cat in categories %}
+                    {% if cat.name == "Наушники" %}
+                        <a href="{{ cat.get_absolute_url }}" class="category-card text-center text-dark text-decoration-none p-3 shadow-sm rounded-4">
+                            <img src="{{ cat.image.url }}" alt="{{ cat.name }}" class="category-img mb-2">
+                            <div class="fw-semibold mt-2 category-title">{{ cat.name }}</div>
+                        </a>
+                    {% endif %}
+                {% endfor %}
+                {% for cat in categories %}
+                    {% if cat.name == "Аксессуары" %}
+                        <a href="{{ cat.get_absolute_url }}" class="category-card text-center text-dark text-decoration-none p-3 shadow-sm rounded-4">
+                            <img src="{{ cat.image.url }}" alt="{{ cat.name }}" class="category-img mb-2">
+                            <div class="fw-semibold mt-2 category-title">{{ cat.name }}</div>
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <style>
+            .category-grid {
+              gap: 32px;
+              row-gap: 38px !important;
+            }
+            .category-card {
+              background: #fffbe9;
+              border: 2px solid #ffc93b;
+              box-shadow: 0 1px 18px #ffeabf33;
+              width: 170px;
+              min-height: 200px;
+              transition: box-shadow .23s, transform .22s, border-color .15s;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: flex-start;
+            }
+            .category-card:hover {
+              border-color: #ffb700;
+              box-shadow: 0 8px 32px #ffe18099, 0 0 0 4px #ffc93b22;
+              background: #fffadd;
+              transform: translateY(-7px) scale(1.06);
+              z-index: 2;
+            }
+            .category-img {
+              height: 84px;
+              width: 84px;
+              object-fit: contain;
+              border-radius: 20px;
+              background: #ffffff;
+              box-shadow: 0 2px 12px #ffe99077;
+              transition: box-shadow .2s;
+            }
+            .category-title {
+              font-size: 1.12rem;
+              color: #232323;
+              word-break: break-word;
+            }
+            @media (max-width: 800px) {
+              .category-card { width: 45vw; min-width:140px; }
+              .category-grid { gap: 20px; }
+            }
+            </style>
+        {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
